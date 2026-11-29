@@ -11,6 +11,9 @@
   `frappe.Chart` are deprecated since 16.60.
 - Status colours come from the DocType's states, never from a colour map in the view. Charts use
   the theme's palette.
+- Dashboards keep a grid: the cards of a row share one fixed height whatever their data, and
+  content that needs more room (a ranked list, a table, a long bar chart) scrolls inside its card
+  under a title that stays put. A card never grows with its data.
 - Every screen works in light and dark mode, and in each language the project ships, right to left included. Check them in the
   browser before calling a UI change done.
 - Navigation (dock, sidebars, workspaces) follows `/app-navigation`; icons follow
