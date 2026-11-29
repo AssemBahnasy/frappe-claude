@@ -21,7 +21,7 @@ Then edit `<app>/<app>/locale/<lang>.po`:
 - Fill every empty `msgstr` for this change. Keep placeholders (`{0}`, `%s`) and HTML tags
   exactly as in `msgid`.
 - Use the project's terms from the rule; for a string Frappe already translates, reuse Frappe's
-  wording (`grep -n 'msgid "<text>"' <bench>/apps/frappe/frappe/locale/<lang>.po`)..
+  wording (`grep -n 'msgid "<text>"' <bench>/apps/frappe/frappe/locale/<lang>.po`).
 - Remove nothing that other code still uses; leave `#, fuzzy` entries only after checking them.
 
 ```bash

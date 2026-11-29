@@ -24,7 +24,9 @@ Read first: `~/.claude/rules/frappe/api.md`.
    	return trips.close(doc)
    ```
 
-   - `GET` (default) for reads, `POST` for writes.
+   - Without `methods=`, the endpoint accepts GET, POST, PUT and DELETE (`frappe/__init__.py:
+     whitelist`): a write always says `methods=["POST"]`. A read limited to `methods=["GET"]`
+     needs `type: "GET"` from the caller, as `frappe.call` and `frappe.xcall` send POST.
    - Access checked here: `doc.check_permission(...)`, `frappe.has_permission(...,
      throw=True)`, or reads through `frappe.get_list`.
    - Guest access only when the user asks, with `@rate_limit(...)`.

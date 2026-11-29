@@ -26,18 +26,21 @@ DATA = Path(__file__).parent / "data"
 
 
 def after_install():
-	seed("Service Type")
+	seed("Service Type", key="service_type_name")
 
 
-def seed(doctype: str):
+def seed(doctype: str, key: str):
 	"""Insert the app's default records once; never overwrite what the site changed."""
 	for row in json.loads((DATA / f"{frappe.scrub(doctype)}.json").read_text()):
-		if not frappe.db.exists(doctype, row.get("name")):
+		if not frappe.db.exists(doctype, {key: row[key]}):
 			frappe.get_doc({"doctype": doctype, **row}).insert(ignore_permissions=True)
 ```
 
 `hooks.py`: `after_install = "<app>.install.after_install"`.
 
+- `key` is the unique field that identifies a default (the `field:` naming field, `role_name` for
+  Role), and every JSON row has it. Never look a row up by a name it may lack:
+  `frappe.db.exists(doctype, None)` returns `None`, so the row is inserted again.
 - One JSON file per DocType in `<app>/data/`; Python only reads them (one source per fact).
 - Labels in the JSON are English; they are translated by `_()` where shown.
 - Fixtures need a filter (`{"dt": "Custom Field", "filters": [["module", "=", "<Module>"]]}`) so

@@ -7,15 +7,15 @@
 
 **Schema** ([02](02-data-model.md))
 1. [ ] Create **Item** (standalone): `item_name` (Data, reqd, unique), `disabled` (Check); `autoname: field:item_name`.
-2. [ ] Create **Item Link** (`istable`): `item` (Link → Item). Add `before_insert` dedup.
+2. [ ] Create **Item Link** (`istable`): `item` (Link → Item).
 3. [ ] Create **Profile** (standalone): `profile_name` (Data, reqd, unique), `items_html` (HTML, read_only), `items` (Table → Item Link, **hidden + read_only**).
 4. [ ] Create **Profile Link** (`istable`): `profile` (Link → Profile).
 5. [ ] On each **Consumer**: add `profiles` (Table MultiSelect → Profile Link), `items_html` (HTML, read_only), `items` (Table → Item Link, **hidden + read_only**).
 
 **Backend** ([05](05-backend.md))
-6. [ ] Add `get_all_items()` whitelisted endpoint in `profile.py`.
-7. [ ] Add `populate_items_from_profiles(doc, ...)` helper in `profile.py`.
-8. [ ] On each Consumer: `validate()` → `self.populate_profile_items()`, plus a whitelisted `populate_profile_items()`.
+6. [ ] Add `get_all_items()` whitelisted endpoint in `profile.py`, reading with `get_list`.
+7. [ ] Add the `populate_items_from_profiles(doc, ...)` and `validate_unique_items(doc, ...)` helpers in `profile.py`; call the second from `Profile.validate()`.
+8. [ ] On each Consumer: `validate()` → `self.populate_profile_items()` then `validate_unique_items(self)`, plus a whitelisted `populate_profile_items()`.
 
 **Frontend** ([03](03-frontend-editor.md), [04](04-frontend-binding.md))
 9. [ ] Add `ItemEditor` (`components/item_editor.js`) and `bind_profile_editor` (`components/profile_editor.js`) to the app bundle.
@@ -52,7 +52,9 @@
   duplicates. Remove all profiles → grid editable again.
 - **Server authority:** set `profiles` via API/console and `.save()` (no UI) →
   `items` is still the correct union (proves `validate` is authoritative).
-- **Dedup guard:** try to append a duplicate `Item Link` in console → it throws.
+- **Duplicate guard:** in console, append the same item twice to a Profile or Consumer and
+  `.save()` → it throws.
+- **Permission:** a user without read access on Item calling `get_all_items` is refused.
 - **Disabled item:** set an Item's `disabled = 1` → it disappears from the grid
   (`get_all_items` filters it).
 

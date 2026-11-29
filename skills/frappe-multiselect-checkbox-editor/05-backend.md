@@ -15,13 +15,14 @@ from frappe.model.document import Document
 
 
 class Profile(Document):
-    pass
+    def validate(self):
+        validate_unique_items(self)  # see D
 
 
 @frappe.whitelist()
 def get_all_items():
     """All selectable items for the checkbox grid."""
-    return frappe.get_all(
+    return frappe.get_list(  # get_list checks the user's permission on Item
         "Item",
         filters={"disabled": 0},
         pluck="name",
@@ -29,7 +30,8 @@ def get_all_items():
     )
 ```
 
-> Point `ItemEditor`'s `data_method` option at this dotted path.
+> Point `ItemEditor`'s `data_method` option at this dotted path. Any logged-in user can call a
+> whitelisted method, so give the roles that edit Profiles and Consumers read access on `Item`.
 
 ## B. The expansion helper (`populate_items_from_profiles`)
 
@@ -87,12 +89,13 @@ hand‑edited.
 # myapp/.../doctype/sales_order/sales_order.py
 import frappe
 from frappe.model.document import Document
-from myapp.path.to.profile import populate_items_from_profiles
+from myapp.path.to.profile import populate_items_from_profiles, validate_unique_items
 
 
 class SalesOrder(Document):
     def validate(self):
         self.populate_profile_items()
+        validate_unique_items(self)
 
     @frappe.whitelist()
     def populate_profile_items(self):
@@ -111,11 +114,23 @@ Two call sites, by design:
 > If a field name differs on a given Consumer, pass overrides:
 > `populate_items_from_profiles(self, items_field="order_items")`.
 
-## D. Junction dedup guard (recommended)
+## D. Duplicate guard
 
-Already shown in [02](02-data-model.md#2-item-link--the-shared-junction-child):
-`Item Link.before_insert` rejects a duplicate item within the same parent — a
-DB‑level safety net beneath the JS dedup. Mirrors `Has Role`.
+Saving a parent writes its child rows with `db_insert` / `db_update`
+(`frappe/model/document.py`: `insert`, `update_child_table`), so a child controller's
+`before_insert` does not run then. Check in each parent's `validate`:
+
+```python
+# myapp/.../doctype/profile/profile.py  (same module as above)
+def validate_unique_items(doc, items_field="items", item_link_field="item"):
+    """Reject an item listed twice, whichever way the rows were added."""
+    seen = set()
+    for row in doc.get(items_field):
+        item = row.get(item_link_field)
+        if item in seen:
+            frappe.throw(frappe._("{0} is listed twice").format(item))
+        seen.add(item)
+```
 
 ## E. Optional — cascade profile edits to consumers
 

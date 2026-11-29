@@ -27,26 +27,26 @@ The field gives a stable wrapper, a position you choose in the layout, and
 ```javascript
 frappe.ui.form.on("{DocType}", {
 	refresh(frm) {
-		render_{feature}(frm);
+		frm.trigger("render_{feature}");
+	},
+
+	render_{feature}(frm) {
+		// frm is reused for every record of this DocType: keep the instance on frm
+		frm._{feature}_token = (frm._{feature}_token || 0) + 1;
+		const token = frm._{feature}_token;
+		frm._{feature}?.destroy();
+		frm._{feature} = null;
+
+		const field = frm.get_field("{feature}_html");
+		field.$wrapper.empty();
+		if (frm.is_new()) return; // or render a "save first" hint
+
+		frappe.require("{app}_{feature}.bundle.js").then(() => {
+			if (token !== frm._{feature}_token) return; // refreshed again / switched record
+			frm._{feature} = new {app}.ui.{Feature}Widget({ wrapper: field.$wrapper, frm });
+		});
 	},
 });
-
-function render_{feature}(frm) {
-	// frm is reused for every record of this DocType: keep the instance on frm
-	frm._{feature}_token = (frm._{feature}_token || 0) + 1;
-	const token = frm._{feature}_token;
-	frm._{feature}?.destroy();
-	frm._{feature} = null;
-
-	const field = frm.get_field("{feature}_html");
-	field.$wrapper.empty();
-	if (frm.is_new()) return; // or render a "save first" hint
-
-	frappe.require("{app}_{feature}.bundle.js").then(() => {
-		if (token !== frm._{feature}_token) return; // refreshed again / switched record
-		frm._{feature} = new {app}.ui.{Feature}Widget({ wrapper: field.$wrapper, frm });
-	});
-}
 ```
 
 `refresh` fires on load, after save, after reload and when switching records.

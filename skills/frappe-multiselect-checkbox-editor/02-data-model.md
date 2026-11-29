@@ -27,15 +27,8 @@ A normal standalone doctype.
 > One junction type for both parents is the keystone of the pattern — it makes
 > "copy a profile's items onto a consumer" a plain row copy. Mirrors `Has Role`.
 
-Optional safety guard (recommended) — reject duplicate items in one parent:
-
-```python
-# item_link.py
-class ItemLink(Document):
-    def before_insert(self):
-        if frappe.db.exists("Item Link", {"parent": self.parent, "item": self.item}):
-            frappe.throw(frappe._("'{0}' already has the item '{1}'").format(self.parent, self.item))
-```
+Duplicate items in one parent are rejected by the parent's `validate`, not by this child's
+controller: see the [duplicate guard](05-backend.md#d-duplicate-guard).
 
 ## 3. `Profile` — the reusable bundle
 

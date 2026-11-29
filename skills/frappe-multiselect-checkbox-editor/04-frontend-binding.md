@@ -41,6 +41,9 @@ frappe.provide("myapp");
 
 myapp.ITEM_EDITOR_ROLES = ["Administrator", "System Manager"]; // who may edit
 
+// `frappe.ui.form.on` adds a handler on every call, so each Profile Link is bound only once.
+myapp.bound_profile_links = new Set();
+
 /**
  * Wire the dual-mode editor onto a Consumer doctype.
  * @param {string} parent_doctype          e.g. "Sales Order"
@@ -52,6 +55,9 @@ myapp.bind_profile_editor = function (parent_doctype, profile_child_doctype, ite
         refresh: (frm) => myapp.setup_item_editor(frm, item_child_doctype),
         validate: (frm) => frm.item_editor && frm.item_editor.set_values_in_table(),
     });
+
+    if (myapp.bound_profile_links.has(profile_child_doctype)) return;
+    myapp.bound_profile_links.add(profile_child_doctype);
 
     frappe.ui.form.on(profile_child_doctype, {
         profiles_add: (frm) => myapp.toggle_item_editor_lock(frm),
