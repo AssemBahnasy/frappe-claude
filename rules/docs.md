@@ -5,6 +5,10 @@ anyone, person or AI agent, learns the app: what it does, how it is built, and w
 reorganise them with `/app-docs`, whose templates are in
 `~/.claude/skills/app-docs/references/templates.md`.
 
+**An app built spec first** ([spec-driven.md](spec-driven.md)) keeps `docs/` frozen during development: its
+decisions live in its `.claude/` specs. `docs/` is written from the specs and the code at release, and follows
+this page from then on.
+
 ## Layout
 
 ```

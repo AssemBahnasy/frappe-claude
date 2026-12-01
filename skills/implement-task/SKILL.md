@@ -1,0 +1,42 @@
+---
+name: implement-task
+description: Build one Ready task of a spec-driven Frappe app - check the readiness gate, audit the code, build bottom-up the Frappe way, verify on the bench, check every acceptance criterion, mark it Done and stop for review. Use when the user says "/implement-task S001", "build S001", "implement the next task".
+argument-hint: "<app> <S0xx>"
+---
+
+# Implement a task
+
+The app's rules are in `<bench>/apps/<app>/.claude/README.md` (read it first: it may override frappe-claude's, such
+as `docs/` frozen during development). The task is `.claude/tasks/S0xx-<name>.md`; the readiness gate is in
+`.claude/tasks/README.md`.
+
+## Rules
+
+1. **Start only when the gate passes.** Otherwise list what is missing (open questions, tasks not Done, an Assumed
+   PRD or TDR, criteria not confirmed, a mockup not approved) and stop.
+2. **Build only what the task says.** Anything unexpected mid-way (a rule the specs do not cover, code that differs
+   from the task, a Frappe limit) stops the build: ask ("I found X; carry on this way?", AskUserQuestion) and record
+   the answer in the shared question list.
+3. **Frappe's way.** Look up how Frappe does it now (`/frappe-source`), then use the recipe each step needs:
+   `/new-doctype`, `/new-endpoint`, `/new-report`, `/seed-data`, `/new-patch`, `/translations`, `/frappe-vue`.
+   frappe-claude's rules apply: layers, translations, permissions on the server, global names.
+4. **Tests ship with the change**, one at least for each acceptance criterion.
+5. **Specs, not docs, during development.** Update `.claude/engineering/` (the package from Planned to Built, the data
+   model); update `docs/` only if the app's README says it is no longer frozen.
+6. **No commit** unless the owner asks. Stop for review when Done.
+
+## Steps
+
+1. **Load** the task, the PRDs and TDRs it serves, `engineering/architecture.md` and `engineering/data-model.md`.
+2. **Gate.** Check the readiness gate (rule 1).
+3. **Audit** the code the task touches. If it has drifted from the task, stop and suggest `/groom-task`.
+4. **Mark In Progress** in the task and its index row.
+5. **Build bottom-up**, following How: DocType → controller → feature function → endpoint → form script or page →
+   tests → translations.
+6. **Verify** with `/bench-verify`: migrate and build, `ruff` and `pre-commit` on the changed files, the tests on the
+   project's test site, and for UI the browser in light and dark mode and each language the project ships.
+7. **Check each acceptance criterion** with its evidence: the test that proves it, or the browser check. A criterion
+   not met keeps the task In Progress.
+8. **Finish:** mark Done in the task and its index row, update `engineering/`, and report what was built, each
+   criterion with its evidence and the verify output. A failed step is reported with its output, never called passed.
+   Stop for review.

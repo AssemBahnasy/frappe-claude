@@ -59,6 +59,7 @@ from these rules, the project wins.** If a project has none, ask for what the ta
 | [ui.md](ui.md) | Mockups first, desk components, dark mode, RTL | always |
 | [testing.md](testing.md) | Tests, running them, lint, CI | always |
 | [docs.md](docs.md) | Each app's `docs/` layout, what each change updates, style | always |
+| [spec-driven.md](spec-driven.md) | Apps built spec first: PRDs, TDRs, engineering, tasks, the readiness gate | always |
 | [git.md](git.md) | Per-app repos, conventional commits | always |
 | [python.md](python.md) | Python style and code layout | `*.py` |
 | [form-scripts.md](form-scripts.md) | Form scripts, bundles, Vue | `*.js`, `*.vue` |
@@ -71,6 +72,8 @@ from these rules, the project wins.** If a project has none, ask for what the ta
 Skills, invoked as `/<name>`: `bench-verify`, `new-doctype`, `new-endpoint`, `new-report`,
 `new-patch`, `seed-data`, `translations`, `app-navigation`, `frappe-vue`,
 `frappe-multiselect-checkbox-editor`, `frappe-desk-icons`, `app-docs`, `frappe-source`, `commit`.
+For an app built spec first (its `.claude/README.md` lists `prds/`, `tdrs/`, `tasks/`): `spec-setup` (start, adopt
+or check), then `plan-task`, `groom-task`, `implement-task`.
 Agent: `frappe-reviewer`, to review uncommitted changes before asking the user for review.
 
 ## Keeping this current

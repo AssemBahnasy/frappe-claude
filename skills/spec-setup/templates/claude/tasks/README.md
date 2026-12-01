@@ -1,0 +1,38 @@
+# Tasks
+
+The work queue: one problem per task (`S0xx`, a step), planned from confirmed PRDs and TDRs with `/plan-task`,
+reviewed with `/groom-task` when it has waited, built with `/implement-task`. No task is planned before the PRDs and
+TDRs it serves are settled.
+
+| Task | Name | Status | Depends on | Serves |
+|---|---|---|---|---|
+
+Next free number: S001.
+
+## Statuses
+
+| Status | Means |
+|---|---|
+| To Do | Planned |
+| Ready | Passes the readiness gate |
+| In Progress | Being built |
+| Done | Every acceptance criterion met and checked |
+| Blocked | A question, a task it depends on, or a mockup is still open |
+
+## Readiness gate
+
+A task is Ready only when all five hold:
+
+1. None of its open questions is open.
+2. Every task it depends on is Done.
+3. Every PRD and TDR it serves is Confirmed.
+4. Those PRDs' acceptance criteria are confirmed.
+5. Any UI it builds has an approved mockup.
+
+## Rules
+
+- Numbers are never reused or renumbered; the template is [_template.md](_template.md).
+- A task cites its PRD's acceptance criteria and adds only technical checks; it never copies them.
+- A task never changes a decision: a change goes to the owner, then to a new PRD or TDR.
+- Done means built, verified (`/bench-verify`), `../engineering/` updated, and stopped for the owner's review. Nothing is
+  committed unless the owner asks.
