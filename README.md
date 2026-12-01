@@ -29,3 +29,42 @@ Edits made through the links land in this repo: commit and push them to reach th
 | `rules/` | Index and rules, loaded in every session (`paths:` rules on matching files) |
 | `skills/` | Recipes, invoked as `/<name>` |
 | `agents/` | `frappe-reviewer` |
+
+## Building an app spec first
+
+Every decision is written and confirmed before any code: what the business wants, then how it is built, then one
+small task at a time. The method is [rules/spec-driven.md](rules/spec-driven.md); the templates are in
+[skills/spec-setup/templates/](skills/spec-setup/templates/README.md).
+
+| Folder in `apps/<app>/.claude/` | Holds | Written by |
+|---|---|---|
+| `prds/` | Business decisions, one per file (`P001`): rules, acceptance criteria | Claude drafts them **Assumed**; the owner makes them **Confirmed** |
+| `prds/open-questions/` | What is not decided (`Q001`), each with Claude's assumed answer | Walked through one question at a time |
+| `tdrs/` | Technical decisions hard to roll back and not settled by Frappe or these rules (`T001`) | Same statuses as PRDs |
+| `engineering/` | The target architecture, and the data model (ERD) once the PRDs and TDRs are settled | Drawn from confirmed decisions only |
+| `tasks/` | The work queue (`S001`), one problem each, with a readiness gate | `/plan-task`, then `/implement-task` |
+
+### A new app
+
+```bash
+cd <bench> && bench new-app <app>
+```
+
+1. `/spec-setup <app>`: creates `.claude/` with every folder and its rules, empty.
+2. Describe the business in your own words. Claude writes Assumed PRDs and lists each assumption as an open question.
+3. Answer the questions one by one; each answer confirms a PRD or makes a new one. Confirm each PRD's acceptance
+   criteria.
+4. TDRs, only for what passes the test in `tdrs/README.md`.
+5. `engineering/`: the architecture map, then the ERD once the PRDs and TDRs are settled.
+6. `/plan-task <app> <feature>`: one task, asked rather than assumed. `/groom-task <app> S00x` if it waited.
+7. `/implement-task <app> S00x`: only when the task passes the readiness gate; builds bottom-up, verifies with
+   `/bench-verify`, checks each acceptance criterion, then stops for review. Nothing is committed unless asked.
+8. At release, `/app-docs` writes `docs/` from the specs and the code. Until then `docs/` stays frozen.
+
+### An existing app
+
+`/spec-setup <app> adopt` turns the app's existing plans and decisions into Assumed PRDs and open questions, and
+removes nothing until the owner confirms. `/spec-setup <app> check` compares an app's copy of the rules with the
+current templates and offers the updates.
+
+On the other machine, after `git pull`, run `install.sh` again so the new skills are linked.
