@@ -40,6 +40,9 @@ theme, gives frappe-ui overlays a portal inside the root, installs a memory rout
   `navigate(route)`, `format(value, df, doc)`, `developer_mode`. Navigate with
   `host.navigate`: a plain `<a>` inside the root reloads the page.
 - Style with frappe-ui and Tailwind classes. Desk CSS does not cross the shadow boundary.
+- Live updates (16.62+): `@framework/ui/socket` gives `getSocketInstance()` and
+  `subscribeToDoc(socket, doctype, name)`, which returns the function that leaves the room; call
+  it on unmount. Islands share one room per document (`ui/src/socket.ts`).
 
 ## Rules that fail silently
 

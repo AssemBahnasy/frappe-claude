@@ -15,6 +15,8 @@ Written the way ERPNext and Frappe core write them:
 - Server calls through `frm.call`, `frappe.call` or `frappe.db.get_value(...).then`; never
   `fetch` to `/api` by hand.
 - Link filters with `frm.set_query`; buttons with `frm.add_custom_button(__("..."), ..., __("Group"))`.
+  On 16.61+ a fourth argument styles the button (`"primary"`, `"danger"`; `form.js: add_custom_button`):
+  only the form's main action is `"primary"`.
 - `__()` on every user-facing string; tabs, double quotes (prettier + eslint via pre-commit).
 - List view settings in `<doctype>_list.js`; status colours come from the DocType's states.
 

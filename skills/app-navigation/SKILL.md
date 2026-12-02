@@ -25,7 +25,9 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
   answers for them (`sidebar.py` `resolve_sidebar`). Put a Home workspace only on the module's
   first sidebar.
 - A sidebar's title gives its URL, and sidebar and module names share those routes
-  (`public/js/frappe/router.js`), so don't name a sidebar after another module.
+  (`public/js/frappe/router.js`), so don't name a sidebar after another module: saving refuses
+  it (`sidebar.py: validate_title_is_its_own`). Titling it after its own module is allowed, in
+  any letter case from 16.62.0 (before, a different case was refused).
 - Pages (16.60+): a Page with **System Page** set opens with no sidebar and is left out of the
   module's sidebar items; one with **Shared Page** set opens in whichever sidebar is on screen
   (for pages that act on a document from anywhere, such as Print). A page cannot be both

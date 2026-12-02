@@ -6,13 +6,17 @@
   `_("Trip {0} is closed").format(name)`, `__("Trip {0} is closed", [name])`.
 - Keep a `__()` call's arguments on one line: build the list first (`const args = [...]`). When prettier
   splits it over lines with a trailing comma, Frappe's extractor reads a third, "context" argument and the
-  string silently leaves `main.pot` and its `.po` translation (checked on 16.60.1). The same for a regex
+  string silently leaves `main.pot` and its `.po` translation (checked on 16.60.1, re-checked on 16.62.1). The same for a regex
   literal just before a call.
 - Each language the project ships is `<app>/locale/<lang>.po` (gettext, like Frappe, ERPNext and
   HRMS; the old `translations/<lang>.csv` format is not used); `locale/main.pot` lists every
   string. Update them with `/translations`. The languages are stated in the project's rules.
 - Names of seeded records are data, so nothing extracts them by default: register an extractor
   in the repo-root `babel_extractors.csv` (`frappe/gettext/translate.py: get_method_map`).
+- Every app is scanned with its own `babel_extractors.csv`, then Frappe's (`generate_pot`).
+  Frappe's lists `.ts` from 16.62.0; on an older bench, strings in an app's TypeScript (island
+  code) never reach `main.pot` unless the app's file adds
+  `**.ts,frappe.gettext.extractors.javascript.extract`.
 - For a string Frappe already translates, use Frappe's wording so a word reads the same across
   the desk. Translations merge in install order, so the app's entry wins: correct a plainly wrong
   Frappe translation in the app and list it in `docs/translations.md`.

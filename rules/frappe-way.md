@@ -30,6 +30,8 @@ licences (ERPNext and HRMS are GPL-3.0).
 
 - Check which apps are there: `<bench>/sites/apps.txt`, `bench --site <site> list-apps`. Link to
   or import from an app only if this project requires it; a project's rules say what it may use.
+- An app already on the bench is updated, never fetched again with `get-app`. Getting, updating
+  and pinning apps follow `/bench-apps`.
 
 ## Reuse Frappe before writing code
 
@@ -51,7 +53,7 @@ licences (ERPNext and HRMS are GPL-3.0).
 Anything that touches a global validation (a name that must be unique across the bench or the
 site) is checked in Frappe's source before it is chosen, never assumed. Frappe rarely refuses a
 clash; usually one side silently wins. Check a new name against the apps on the bench and the
-site. Verified on v16.54, re-checked on 16.60.1:
+site. Verified on v16.54, re-checked on 16.62.1:
 
 | Name | Unique across | On a clash |
 |---|---|---|
