@@ -24,16 +24,21 @@ Read first: `~/.claude/rules/frappe/api.md`.
    	return trips.close(doc)
    ```
 
-   - Without `methods=`, the endpoint accepts GET, POST, PUT and DELETE (`frappe/__init__.py:
-     whitelist`): a write always says `methods=["POST"]`. A read limited to `methods=["GET"]`
-     needs `type: "GET"` from the caller, as `frappe.call` and `frappe.xcall` send POST.
+   - Without `methods=`, the endpoint accepts GET, POST, PUT, DELETE and, from 16.63.0, QUERY
+     (`frappe/__init__.py: whitelist`): a write always says `methods=["POST"]`. A read limited to
+     `methods=["GET"]` also takes QUERY from 16.63.0, and needs `type: "GET"` from the caller, as
+     `frappe.call` and `frappe.xcall` send POST.
    - Access checked here: `doc.check_permission(...)`, `frappe.has_permission(...,
      throw=True)`, or reads through `frappe.get_list`.
    - Guest access only when the user asks, with `@rate_limit(...)`.
 3. **Call it** from JS with `frappe.call({method: "<app>.api.<concern>.<method>", args})` or
    `frm.call` for a controller method.
 4. **Test** the logic and the permission check (a user without the role gets
-   `frappe.PermissionError`) in `<app>/tests/test_<concern>.py`.
+   `frappe.PermissionError`) in `<app>/tests/test_<concern>.py`. A write's test checks it takes
+   POST only, as Frappe's own tests do (`frappe/flow/tests/test_ai_api.py`):
+   `self.assertEqual(tuple(frappe.allowed_http_methods_for_whitelisted_func[close_trip]), ("POST",))`.
+   `tuple()` matters: Frappe stores what `methods=` was given (a list) before 16.63.0, and a tuple
+   from then on, so comparing with `["POST"]` fails on 16.63.0.
 5. **Document** in `docs/api/<concern>.md`: method path, HTTP verb, arguments table, return shape,
    who may call it.
 6. `/bench-verify <app>`, then stop for review.

@@ -8,6 +8,9 @@
 - Tests create the records they need (helpers in `<app>/tests/utils.py` or test records) and do
   not depend on data someone entered on the site. No network, API keys or external services:
   patch them.
+- A test of an endpoint's HTTP methods compares a tuple:
+  `tuple(frappe.allowed_http_methods_for_whitelisted_func[fn]) == ("POST",)`. From 16.63.0 Frappe
+  stores a tuple, where before it kept the list given to `methods=` (`frappe/__init__.py: whitelist`).
 - Run from the bench root (the site needs `allow_tests`; set once with
   `bench --site <site> set-config allow_tests true`; if the project names a test site, tests run
   there, never on the development site):
