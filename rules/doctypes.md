@@ -18,7 +18,8 @@ paths:
   `bench migrate` skips it.
 - Run `bench --site <site> migrate` after every DocType change, and read its output.
 - A rename or a change to existing data needs a patch (`/new-patch`), never a manual fix on the
-  site.
+  site. Renaming a standard DocType needs developer mode: from 16.63.0 moving its files is refused
+  outside it (`doctype.py: check_doctype_files_writable`).
 
 ## Design
 
@@ -38,7 +39,11 @@ paths:
 - Every DocType has role permissions in its JSON. Roles are app-specific (`Fleet Planner`,
   `Fleet Dispatcher`, ...) and created in `install.py` or as fixtures; agree new roles with the
   user.
-- Child tables are named after their parent (`Service Visit Stop` for `Service Visit`).
+- Child tables are named after their parent (`Service Visit Stop` for `Service Visit`). A child
+  table holds no Table field of its own (Table MultiSelect is allowed); saving refuses it from
+  16.63.0 (`doctype.py: check_child_table_option`).
+- A Float, Currency or Percent field's `length`, when set, is between 21 and 65; saving refuses
+  other values from 16.63.0 (`doctype.py: validate_decimal_length`).
 
 ## Before creating a DocType
 

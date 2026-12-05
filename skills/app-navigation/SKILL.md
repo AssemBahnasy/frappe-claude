@@ -17,6 +17,7 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
 | Dock | `<app>/dock/<app>/<app>.json` | `frappe/model/sync.py`, `APP_ROOTED_DOCTYPES` |
 | Sidebar | `<app>/<module_folder>/sidebar/<name>/<name>.json` | `IMPORTABLE_DOCTYPES` |
 | Workspace | `<app>/<module_folder>/workspace/<name>/<name>.json` | `IMPORTABLE_DOCTYPES` |
+| Sidebar Item Type (16.63+, only for a new kind of item) | `<app>/<module_folder>/sidebar_item_type/<name>/<name>.json` | `IMPORTABLE_DOCTYPES` |
 | Icons | `<app>/public/icons/module-icons.svg` + `app_include_icons` | `/frappe-desk-icons` |
 
 - A sidebar is a shell: its name is the first part of the URL (`/desk/<sidebar>/<doctype>`), and
@@ -39,6 +40,13 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
 - A sidebar item linking a Page may carry a `route`: a relative path inside that page
   (`<page>/<route>`), no query or fragment (`sidebar.py: validate_item_route`). Two items linking
   one page are told apart by it.
+- Item kinds (16.63+): a sidebar row names its kind in `item_type` (DocType, Report, Page,
+  Workspace, Dashboard, URL, View, Section, Spacer) and its target DocType in `link_doctype`. A
+  file written with the older `type`/`link_type` still imports, converted as it is read, and a
+  save writes both (`sidebar_item.py: set_item_type`, `set_item_columns`). An app may ship a kind
+  of its own as a Sidebar Item Type record; with the Custom permission rule its `can_see(items,
+  perm_ctx)` sits in the `.py` beside the record (`sidebar_item_type/visibility.py: can_see_of`).
+  A sidebar's **Allowed Item Types** limits what users may add to it.
 - A module left out of the dock has no button on the rail.
 - Recommended: each sidebar opens on a workspace of the same name, which repeats its top links
   as shortcuts and has one card per sidebar section.
@@ -49,9 +57,15 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
 
 ## How to change them
 
-1. Preferred: on `<site>` (developer mode) use the desk's sidebar editor and Manage Dock;
-   they write the JSON back into the app.
+1. Preferred: on `<site>` (developer mode) use the desk's sidebar editor and Manage Dock.
+   The sidebar editor saves to one of three layers (`public/js/frappe/ui/sidebar/sidebar_manager.js`,
+   `SIDEBAR_LAYERS`): only **For <app>**, offered in developer mode, writes the JSON into the app
+   (`sidebar.py: save_app_sidebar`). **Just for me** and **For everyone** save a Custom Sidebar
+   on the site only, nothing in git.
 2. Or edit the JSON and bump each file's `modified`, or migrate skips it.
+   A user's layer, then the site's, is shown over the sidebar the app ships, so a change to the
+   app's sidebar stays hidden on a site that has one. **Reset to Standard** in the editor drops
+   every layer (`custom_sidebar.py: reset_to_standard`).
 3. `cd <bench> && bench --site <site> migrate && bench build --app <app>`, hard-refresh
    the desk, check in each language the project ships.
 4. Document it in the app's `docs/navigation/README.md` (dock table, sidebars, files).

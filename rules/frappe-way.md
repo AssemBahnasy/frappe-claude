@@ -53,7 +53,7 @@ licences (ERPNext and HRMS are GPL-3.0).
 Anything that touches a global validation (a name that must be unique across the bench or the
 site) is checked in Frappe's source before it is chosen, never assumed. Frappe rarely refuses a
 clash; usually one side silently wins. Check a new name against the apps on the bench and the
-site. Verified on v16.54, re-checked on 16.62.1:
+site. Verified on v16.54, re-checked on 16.63.1:
 
 | Name | Unique across | On a clash |
 |---|---|---|
@@ -65,6 +65,7 @@ site. Verified on v16.54, re-checked on 16.62.1:
 | `website_route_rules` route | The site | No error: Werkzeug picks one (`website/router.py: evaluate_dynamic_routes`); never rely on which |
 | Bundle file name | The bench, across all its sites (`sites/assets/assets.json`) | No error: the later entry overwrites (`esbuild/esbuild.js: update_assets_obj`, `esbuild/assets_json.js`). Name them `<app>_<feature>.bundle.js` |
 | Island name (16.60+) | The bench (`assets.json` key `<name>.island.js`) | Two builds writing one key fail the island build (`ui/vite/island/assets.js: writeIslandAssets`); two pages claiming one page-island name fail the page-island build (`ui/vite/island/pages.js`). Name them `<app>.<feature>` |
+| Desk icon (`<symbol id="icon-<name>">`) | The desk page: every app's sprite and, from 16.63.0, the site's Custom Icons | No error: sprites (`app_include_icons`, fetched by `utils/jinja_globals.py: include_icons`) and Custom Icons (`desk.js: load_custom_icons`) all join `#all-symbols`, and `<use>` takes the first in the page, which depends on load order; never rely on which. Custom Icon checks only the name's characters (`custom_icon.py: validate`). Name an app's icons `<app>-<name>` |
 
 For any other global name, find where Frappe validates it and cite that function.
 

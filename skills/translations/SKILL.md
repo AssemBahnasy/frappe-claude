@@ -19,7 +19,8 @@ bench update-po-files --app <app> --locale <lang>
 Then edit `<app>/<app>/locale/<lang>.po`:
 
 - Fill every empty `msgstr` for this change. Keep placeholders (`{0}`, `%s`) and HTML tags
-  exactly as in `msgid`.
+  exactly as in `msgid`: from 16.63.0, a translation with a placeholder its `msgid` lacks is left
+  out of the `.mo` without a warning (see the rule).
 - Use the project's terms from the rule; for a string Frappe already translates, reuse Frappe's
   wording (`grep -n 'msgid "<text>"' <bench>/apps/frappe/frappe/locale/<lang>.po`).
 - Remove nothing that other code still uses; leave `#, fuzzy` entries only after checking them.

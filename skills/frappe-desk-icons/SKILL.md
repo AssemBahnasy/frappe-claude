@@ -11,6 +11,11 @@ An app ships one sprite, `<app>/public/icons/module-icons.svg`, loaded by
 its dock button is hovered. The dock, sidebar items, sidebar headers and workspaces name it as
 `<app>-<name>-duotone`.
 
+Not a Custom Icon: from 16.63.0 a site can add SVG icons as Custom Icon records (System Manager),
+joined to the same symbols as `icon-<name>` (`desk.js: load_custom_icons`). They live in the
+site's database, so an app ships its icons in its sprite, never as Custom Icons. A Custom Icon may
+take a name a sprite already uses; see Global names in `frappe-way.md`.
+
 Scripts are in `scripts/`, next to this file
 (`~/.claude/skills/frappe-desk-icons/scripts/`); run them by that path.
 

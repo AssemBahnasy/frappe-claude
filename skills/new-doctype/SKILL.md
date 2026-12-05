@@ -59,7 +59,8 @@ frappe.destroy()
 cd <bench>/sites && ../env/bin/python <scratchpad>/create_doctype.py
 ```
 
-Child tables: `"istable": 1`, no permissions. Settings: `"issingle": 1`.
+Child tables: `"istable": 1`, no permissions, no Table field of their own (16.63.0 refuses it;
+see `doctypes.md`). Settings: `"issingle": 1`.
 
 A **Vue Component** field (16.60+) names an island in `options`. Build the island first: saving
 the DocType throws "Island … is not on this site" otherwise (`doctype.py:
