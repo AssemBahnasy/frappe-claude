@@ -6,7 +6,7 @@ argument-hint: "<app or repo url>"
 
 # Get, update or pin an app
 
-Run from `<bench>`. Checked on bench 5.31 (`bench/app.py`, `bench/utils/bench.py`) and Frappe 16.62.1.
+Run from `<bench>`. Checked on bench 5.31 (`bench/app.py`, `bench/utils/bench.py`) and Frappe 16.63.1.
 
 ## 1. Is it already on the bench?
 
@@ -38,9 +38,11 @@ again (`frappe/installer.py: install_app`).
 | Frappe's official apps (Frappe, ERPNext, HRMS, Payments, ...) | `version-16`, tagged `v16.x.y` | `develop` |
 | Third-party apps | what their `README.md` or `RELEASING.md` says (often `main` with tags) | often `develop` |
 
-A warning that a dependency "does not satisfy required version" compares `__version__` with
-`[tool.bench.frappe-dependencies]` (`bench/app.py`). Payments on `version-16` reports `0.0.1`
-and always warns; the branch is what matters.
+A warning that a dependency "does not satisfy required version" compares the dependency's
+`__version__` with the range in the app's `[tool.bench.frappe-dependencies]`
+(`bench/app.py: validate_dependency`). It warns and carries on; only
+`bench validate-dependencies` stops on it. An app whose `__version__` lags its branch sets it off for every app that depends on it (Payments reported `0.0.1` on `version-16` until
+16.0.0, 2026-11-17); the branch is what matters.
 
 ## 4. See what an update brings
 
