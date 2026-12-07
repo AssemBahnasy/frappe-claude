@@ -25,7 +25,8 @@ the readiness gate are in `.claude/tasks/README.md` and `.claude/tasks/_template
 6. **Duplicate guard.** Search `tasks/` for the same PRD, rule or files. If a similar task exists or was done, ask
    what is different before planning.
 7. **No stale spec.** If the task needs a decision to change, stop and propose the change. Only on the owner's yes,
-   write the new PRD or TDR (the old one Superseded) and update `engineering/` where it changes.
+   change the PRD or TDR (in place while no Done task serves it, else a new one that supersedes it:
+   `rules/spec-driven.md` rule 2) and update `engineering/` where it changes.
 8. **Data model first.** A new or changed DocType or link is proposed as a fields table and approved before the task
    is written; `engineering/data-model.md` is updated once approved (`/new-doctype` explains the proposal).
 9. **UI needs a mockup.** A task that builds a screen links its approved mockup, or stays Blocked on it.

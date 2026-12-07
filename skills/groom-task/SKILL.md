@@ -15,14 +15,14 @@ readiness gate in `.claude/tasks/`.
 1. **No code.**
 2. **Zero assumptions.** Each drift that needs a choice is asked (AskUserQuestion, the recommended option first) and
    recorded in the shared question list.
-3. **No decision changes without the owner.** A PRD or TDR that must change gets a new one that supersedes it, only
-   on the owner's yes.
+3. **No decision changes without the owner.** On the owner's yes, a PRD or TDR that must change is edited in place
+   while no Done task serves it, else gets a new one that supersedes it (`rules/spec-driven.md` rule 2).
 4. **One problem per task.** If the task has grown, split it.
 
 ## Steps
 
-1. Read the task, then each PRD and TDR it serves. Has any been superseded, or its rules or acceptance criteria
-   changed, since the task was written?
+1. Read the task, then each PRD and TDR it serves. Has any been superseded, dropped, or edited in its rules or
+   acceptance criteria, since the task was written?
 2. Read the code the task touches now. Have its files or functions moved or been renamed? Has another task already
    built part of it?
 3. Check each task it depends on: still planned, Done, or dropped?

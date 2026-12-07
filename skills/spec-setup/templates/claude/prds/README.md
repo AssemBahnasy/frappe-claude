@@ -17,7 +17,7 @@ The business decisions behind `<app>`: what it must do and why. **One file, one 
 
 ## Rules
 
-- Numbers are never reused or renumbered.
+- A dropped number is never reused; nothing is renumbered once any task exists.
 - A PRD records only what the owner decided, never a technique. Facts about the code or outside systems name their
   source.
 - Statuses: **Assumed** (written by Claude, waiting for the owner), **Confirmed** (by the owner), **Superseded by P0xx**.
@@ -25,6 +25,8 @@ The business decisions behind `<app>`: what it must do and why. **One file, one 
   ([_template.md](_template.md)). A Confirmed PRD holds no assumption: it goes to open questions.
 - A PRD is built only when it is Confirmed **and** its acceptance criteria are confirmed; each criterion becomes a
   test.
-- A decision that changes gets a new PRD; the old one is marked Superseded and kept.
+- A PRD is open while no Done task serves it: a changed decision is edited in place, one no longer wanted is dropped,
+  and its Date shows the latest owner decision. Once a Done task serves it, a change gets a new PRD that supersedes it
+  and lists the Done tasks to rework; the old one is marked Superseded and kept (`rules/spec-driven.md` rule 2).
 - Closing a question adds its answer to the PRD it clarifies, or makes a new PRD when it is a decision of its own.
 - No server addresses, passwords or tokens in any PRD.

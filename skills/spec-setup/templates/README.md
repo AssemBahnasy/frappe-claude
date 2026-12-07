@@ -1,6 +1,6 @@
 # Templates for an app's `.claude/`
 
-Method version: **spec-driven 2026-12-01**
+Method version: **spec-driven 2026-12-07**
 
 `claude/` is copied into `<bench>/apps/<app>/.claude/` by `/spec-setup`, keeping this layout.
 

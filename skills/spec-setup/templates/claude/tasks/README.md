@@ -33,6 +33,8 @@ A task is Ready only when all five hold:
 
 - Numbers are never reused or renumbered; the template is [_template.md](_template.md).
 - A task cites its PRD's acceptance criteria and adds only technical checks; it never copies them.
-- A task never changes a decision: a change goes to the owner, then to a new PRD or TDR.
+- A task never changes a decision: a change goes to the owner, then to the PRD or TDR (edited in place while no Done
+  task serves it, else a new one that supersedes it: `rules/spec-driven.md` rule 2).
+- A Ready or In Progress task whose PRD or TDR changes goes back to `/groom-task` before it is built on.
 - Done means built, verified (`/bench-verify`), `../engineering/` updated, and stopped for the owner's review. Nothing is
   committed unless the owner asks.

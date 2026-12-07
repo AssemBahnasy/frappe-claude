@@ -17,17 +17,23 @@ tasks/         the work queue (S0xx), one problem each: /plan-task → /groom-ta
 ## Rules
 
 1. **Nothing assumed is a decision.** Claude writes a PRD or TDR as **Assumed**; only the owner makes it
-   **Confirmed**. A changed decision gets a new file and the old one is **Superseded by** it.
-2. **Questions are asked one at a time**, each with Claude's recommendation, and recorded in one shared list.
-3. **A PRD holds the business, never the technique**; a TDR never decides the business.
-4. **The ERD and the tasks wait** until the PRDs and TDRs they rest on are settled.
-5. **Readiness gate.** A task is built only when its questions are closed, the tasks it depends on are Done, its PRDs
+   **Confirmed**.
+2. **A spec is open until built on.** While no Done task serves a PRD or TDR, planning is still a discussion: a
+   changed decision is edited in place and one no longer wanted is dropped, never superseded, so the specs stay clean;
+   its Date shows the latest owner decision. Once a Done task serves it, it is locked: a change gets a new file that
+   **Supersedes** it and lists the Done tasks to rework, and the old one is marked **Superseded by** it. A Ready or In
+   Progress task whose PRD or TDR changes goes back to `/groom-task`. A dropped number is never reused, and nothing is
+   renumbered once any task exists.
+3. **Questions are asked one at a time**, each with Claude's recommendation, and recorded in one shared list.
+4. **A PRD holds the business, never the technique**; a TDR never decides the business.
+5. **The ERD and the tasks wait** until the PRDs and TDRs they rest on are settled.
+6. **Readiness gate.** A task is built only when its questions are closed, the tasks it depends on are Done, its PRDs
    and TDRs are Confirmed, those PRDs' acceptance criteria are confirmed, and any UI it builds has an approved mockup.
-6. **Each acceptance criterion becomes a test.**
-7. **`docs/` is frozen during development** (an exception to [docs.md](docs.md)): the specs hold the decisions and the
+7. **Each acceptance criterion becomes a test.**
+8. **`docs/` is frozen during development** (an exception to [docs.md](docs.md)): the specs hold the decisions and the
    code what is built. At release `docs/` is written from both (`/app-docs`), each page naming the PRDs and TDRs it
    comes from; after release a change updates its spec, the code and `docs/` together.
-8. **No server addresses, passwords or tokens** in any spec.
+9. **No server addresses, passwords or tokens** in any spec.
 
 ## Versions of the method
 

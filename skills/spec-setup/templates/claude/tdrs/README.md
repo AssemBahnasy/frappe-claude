@@ -22,11 +22,13 @@ Only if both are true:
 
 ## Rules
 
-- Numbers are never reused or renumbered.
+- A dropped number is never reused; nothing is renumbered once any task exists.
 - A TDR serves at least one PRD and never decides business: a business choice found while designing goes back as a
   question on the PRD.
 - Statuses: **Assumed** (written by Claude, waiting for the owner), **Confirmed** (by the owner), **Superseded by
-  T0xx**. A decision that changes gets a new TDR; the old one is kept.
+  T0xx**. A TDR is open while no Done task serves it: a changed decision is edited in place, one no longer wanted is
+  dropped. Once a Done task serves it, a change gets a new TDR that supersedes it; the old one is kept
+  (`rules/spec-driven.md` rule 2).
 - Why rests on evidence, with sources and versions (`/frappe-source`), or a test run on the bench.
 - A TDR is built only when it is Confirmed and the PRDs it serves have confirmed acceptance criteria.
 - After it is built, `docs/` says what the code does; the TDR keeps why and is not edited to follow the code.
