@@ -85,6 +85,7 @@ await buildIslands({
 | `bench build --app {app}` | yes, through the root `build` script |
 | `bench watch` | **no**; run `cd apps/{app}/islands && yarn dev` beside it |
 | `bench setup requirements --node` | installs, through `postinstall` |
+| `bench build --using-cached` (set by Bench, ignored in developer mode) | no; from 16.64.0 it registers the islands already in `public/dist/<dir>/`, before that they were left out of `assets.json` (`esbuild/cached_islands.js`) |
 
 A watch rebuild does not hot-reload yet: refresh the page.
 

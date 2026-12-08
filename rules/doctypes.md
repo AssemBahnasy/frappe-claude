@@ -44,6 +44,9 @@ paths:
   16.63.0 (`doctype.py: check_child_table_option`).
 - A Float, Currency or Percent field's `length`, when set, is between 21 and 65; saving refuses
   other values from 16.63.0 (`doctype.py: validate_decimal_length`).
+- `precision` alone on such a field is display only: from 16.64.0 the column keeps at least 9
+  decimals. To store fewer, set `length` too; then `precision` is the stored scale
+  (`database/schema.py: get_definition`).
 
 ## Before creating a DocType
 

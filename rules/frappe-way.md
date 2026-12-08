@@ -53,7 +53,7 @@ licences (ERPNext and HRMS are GPL-3.0).
 Anything that touches a global validation (a name that must be unique across the bench or the
 site) is checked in Frappe's source before it is chosen, never assumed. Frappe rarely refuses a
 clash; usually one side silently wins. Check a new name against the apps on the bench and the
-site. Verified on v16.54, re-checked on 16.63.1:
+site. Verified on v16.54, re-checked on 16.64.0:
 
 | Name | Unique across | On a clash |
 |---|---|---|
@@ -62,9 +62,10 @@ site. Verified on v16.54, re-checked on 16.63.1:
 | Page, Report, Workspace, Sidebar, Print Format, other synced records | The site | No error: the same import, but the file with the newer `modified` replaces the other (`import_file_by_path`) |
 | Role | The site | No error: the apps share it. A role a DocType names is created with `desk_access = 1` if missing (`doctype.py: make_module_and_roles`), so whichever app creates it first decides |
 | `www/` page path | The site | No error: the app installed last wins (`website/page_renderers/template_page.py: set_template_path`) |
+| `www/.well-known/<file>` (16.64+) | The site | No error: Frappe's own OpenID and OAuth paths come first, then the **first** installed app that ships the file serves it, the opposite of `www/` pages (`integrations/oauth2.py: get_app_wellknown_file`) |
 | `website_route_rules` route | The site | No error: Werkzeug picks one (`website/router.py: evaluate_dynamic_routes`); never rely on which |
 | Bundle file name | The bench, across all its sites (`sites/assets/assets.json`) | No error: the later entry overwrites (`esbuild/esbuild.js: update_assets_obj`, `esbuild/assets_json.js`). Name them `<app>_<feature>.bundle.js` |
-| Island name (16.60+) | The bench (`assets.json` key `<name>.island.js`) | Two builds writing one key fail the island build (`ui/vite/island/assets.js: writeIslandAssets`); two pages claiming one page-island name fail the page-island build (`ui/vite/island/pages.js`). Name them `<app>.<feature>` |
+| Island name (16.60+) | The bench (`assets.json` key `<name>.island.js`) | Two builds writing one key fail the island build (`ui/vite/island/assets.js: writeIslandAssets`), and from 16.64.0 a cached build too (`esbuild/assets_json.js: merge_island_assets`); two pages claiming one page-island name fail the page-island build (`ui/vite/island/pages.js`). Name them `<app>.<feature>` |
 | Desk icon (`<symbol id="icon-<name>">`) | The desk page: every app's sprite and, from 16.63.0, the site's Custom Icons | No error: sprites (`app_include_icons`, fetched by `utils/jinja_globals.py: include_icons`) and Custom Icons (`desk.js: load_custom_icons`) all join `#all-symbols`, and `<use>` takes the first in the page, which depends on load order; never rely on which. Custom Icon checks only the name's characters (`custom_icon.py: validate`). Name an app's icons `<app>-<name>` |
 
 For any other global name, find where Frappe validates it and cite that function.

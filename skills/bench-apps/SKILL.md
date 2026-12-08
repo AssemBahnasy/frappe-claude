@@ -6,7 +6,7 @@ argument-hint: "<app or repo url>"
 
 # Get, update or pin an app
 
-Run from `<bench>`. Checked on bench 5.31 (`bench/app.py`, `bench/utils/bench.py`) and Frappe 16.63.1.
+Run from `<bench>`. Checked on bench 5.31 (`bench/app.py`, `bench/utils/bench.py`) and Frappe 16.64.0.
 
 ## 1. Is it already on the bench?
 
