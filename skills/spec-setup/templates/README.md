@@ -20,7 +20,8 @@ claude/                       → <app>/.claude/
 ├── engineering/
 │   ├── README.md
 │   ├── architecture.md       the target map of modules and packages
-│   └── data-model.md         the ERD, drawn once PRDs and TDRs are settled
+│   └── data-model/
+│       └── README.md         index of the ERD: overview, one file per module, locks
 └── tasks/
     ├── README.md             index, statuses, readiness gate, rules
     └── _template.md

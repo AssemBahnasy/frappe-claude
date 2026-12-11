@@ -8,6 +8,6 @@ talk to outside services) and what each layer may call.
 | File | Holds | Does not hold |
 |---|---|---|
 | [architecture.md](architecture.md) | Each module and feature package, built or planned, with the PRD or TDR behind it | The layer rules (frappe-claude's) |
-| [data-model.md](data-model.md) | The ERD: every DocType, its links and their cardinality, child table or own DocType, each extra link and why, where a row lock is needed | Field lists: the DocType JSON |
+| [data-model/](data-model/README.md) | The ERD, one file per module plus an overview and the locks: every DocType, its links and their cardinality, child table or own DocType, each extra link and why, where a row lock is needed | Field lists: the DocType JSON |
 
 Both are drawn only from confirmed decisions; an Assumed PRD or TDR adds nothing here.

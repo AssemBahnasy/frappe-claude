@@ -17,7 +17,8 @@ the readiness gate are in `.claude/tasks/README.md` and `.claude/tasks/_template
    chosen: use AskUserQuestion, the recommended option first. Each answer is recorded in the shared question list
    (`.claude/prds/open-questions/`), closed into its PRD by the PRD rules.
 3. **Read first:** the app's `.claude/README.md`, the PRDs and TDRs the task serves, `engineering/architecture.md` and
-   `engineering/data-model.md`, and the code the task will touch.
+   `engineering/data-model/` (the overview and the files of the modules the task touches), and the code the task
+   will touch.
 4. **Only confirmed decisions.** A task that rests on an Assumed PRD or TDR, or on a PRD whose acceptance criteria are
    not confirmed, is Blocked, and says why.
 5. **One problem per task.** A task that would need more than one review is split, each part its own task, with
@@ -28,7 +29,8 @@ the readiness gate are in `.claude/tasks/README.md` and `.claude/tasks/_template
    change the PRD or TDR (in place while no Done task serves it, else a new one that supersedes it:
    `rules/spec-driven.md` rule 2) and update `engineering/` where it changes.
 8. **Data model first.** A new or changed DocType or link is proposed as a fields table and approved before the task
-   is written; `engineering/data-model.md` is updated once approved (`/new-doctype` explains the proposal).
+   is written; the module's file in `engineering/data-model/` is updated once approved (`/new-doctype` explains the
+   proposal).
 9. **UI needs a mockup.** A task that builds a screen links its approved mockup, or stays Blocked on it.
 10. **Indexing.** The next free `S` number; a row in `tasks/README.md`; the next free number moved on.
 

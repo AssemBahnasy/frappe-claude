@@ -27,7 +27,8 @@ as `docs/` frozen during development). The task is `.claude/tasks/S0xx-<name>.md
 
 ## Steps
 
-1. **Load** the task, the PRDs and TDRs it serves, `engineering/architecture.md` and `engineering/data-model.md`.
+1. **Load** the task, the PRDs and TDRs it serves, `engineering/architecture.md` and the
+   files of `engineering/data-model/` for the modules it touches.
 2. **Gate.** Check the readiness gate (rule 1).
 3. **Audit** the code the task touches. If it has drifted from the task, stop and suggest `/groom-task`.
 4. **Mark In Progress** in the task and its index row.
