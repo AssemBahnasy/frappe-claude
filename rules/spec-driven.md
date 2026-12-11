@@ -24,7 +24,8 @@ tasks/         the work queue (S0xx), one problem each: /plan-task → /groom-ta
    **Supersedes** it and lists the Done tasks to rework, and the old one is marked **Superseded by** it. A Ready or In
    Progress task whose PRD or TDR changes goes back to `/groom-task`. A dropped number is never reused, and nothing is
    renumbered once any task exists.
-3. **Questions are asked one at a time**, each with Claude's recommendation, and recorded in one shared list.
+3. **Questions are asked one at a time**, each with Claude's recommendation, and recorded in one shared list: one
+   file per topic, never a question in another topic's file.
 4. **A PRD holds the business, never the technique**; a TDR never decides the business.
 5. **The ERD and the tasks wait** until the PRDs and TDRs they rest on are settled.
 6. **Readiness gate.** A task is built only when its questions are closed, the tasks it depends on are Done, its PRDs

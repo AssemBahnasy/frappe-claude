@@ -1,6 +1,6 @@
 # Templates for an app's `.claude/`
 
-Method version: **spec-driven 2026-12-07**
+Method version: **spec-driven 2026-12-11**
 
 `claude/` is copied into `<bench>/apps/<app>/.claude/` by `/spec-setup`, keeping this layout.
 
@@ -13,7 +13,7 @@ claude/                       → <app>/.claude/
 │   └── open-questions/
 │       ├── README.md         index of topic files, next free number
 │       ├── _topic.md         template of a topic file
-│       └── closed.md         answered questions
+│       └── closed.md         answered questions, grouped by topic
 ├── tdrs/
 │   ├── README.md             index, the "Is it a TDR?" test, rules
 │   └── _template.md
