@@ -62,6 +62,13 @@ gh run watch <id> --exit-status   # wait for it
 gh run view <id> --log-failed     # on a failure: the errors
 ```
 
+`--log-failed` sometimes prints nothing for a failed run. Then read the failed job's log through the API:
+
+```bash
+gh run view <id> --json jobs --jq '.jobs[] | select(.conclusion=="failure") | .databaseId'
+gh api repos/<owner>/<repo>/actions/jobs/<job id>/logs | grep -E "Error:|FAILED|Ran [0-9]+ tests"
+```
+
 Not pushed yet: say so in the report; the change is not done until this step passes.
 
 ## 6. Report

@@ -56,9 +56,10 @@ to anyone without frappe-claude.
 4. List the specs of the app's scope that decide this module (PRDs, TDRs, open questions, tasks, its ERD file), one
    line each with the reason, and leave the ones spanning modules where they are. A Done task that spans modules
    stays where it is; it is never split.
-5. On the owner's yes, move them with `git mv` (history follows them), their IDs unchanged; a spec numbered before
-   prefixes gains the module's prefix now, its number unchanged. Move their index rows, rewrite their citations
-   (step 4 of `restructure`), fix every relative link that pointed to them, and run `check`.
+5. On the owner's yes, and once the specs are frozen (`restructure` step 0), move them with `git mv` (history follows
+   them), their IDs unchanged; a spec numbered before prefixes gains the module's prefix now, its number unchanged.
+   Move their index rows, rewrite their citations (step 4 of `restructure`), fix every relative link that pointed to
+   them, and run `check`.
 
 ## restructure: move an app's specs into module scopes, in one pass
 
@@ -66,6 +67,11 @@ For an app whose specs were never split by module (all in `.claude/`), or were s
 not module scopes, or numbered without prefixes. The decisions stay as written; only folders, prefixes and links
 change.
 
+0. **Freeze the specs first.** Moving and renaming every spec collides with any commit to a spec from another machine
+   or person, and their next pull fails on files that are no longer there. Ask the owner to have everyone working on
+   the app push and pause spec and code-comment edits. Then fetch: start from a working tree level with the remote
+   branch, with no uncommitted spec changes. Steps 3–5 land as one commit, pushed at once; report that everyone must
+   pull before their next edit, and only then is the freeze over.
 1. **Read** every spec wherever it is, every module of `modules.txt`, and the app's naming series (rule 3).
 2. **Propose one table** for the owner: each scope (the app's, and each module that gets one) with its folder and
    prefix; then each spec (PRD, question, TDR, task, ERD file) with its scope and the reason. A spec spanning modules
