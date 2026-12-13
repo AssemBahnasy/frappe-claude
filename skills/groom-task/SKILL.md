@@ -1,14 +1,15 @@
 ---
 name: groom-task
 description: Review a planned task of a spec-driven Frappe app before it is built - check it against the code, the PRDs and TDRs it serves and the other tasks, list the drift, ask instead of assuming, then rewrite the task and its status. Never writes code. Use when the user says "/groom-task S007", "review this task", "is this task still right", or before building a task planned a while ago or out of order.
-argument-hint: "<app> <S0xx>"
+argument-hint: "<app> <PFX-S0xx>"
 ---
 
 # Groom a task
 
 A task planned days ago may no longer match the code or the decisions. Grooming finds the drift and rewrites the
-task before anyone builds it. The app's rules are in `<bench>/apps/<app>/.claude/README.md`; the template and the
-readiness gate in `.claude/tasks/`.
+task before anyone builds it. The app's rules are in `<bench>/apps/<app>/.claude/README.md`; its scopes table
+gives the folder of the task's prefix (`.claude/` for the app's scope, `.claude/<module_folder>/` for a module's),
+where `tasks/` holds the template and the readiness gate.
 
 ## Rules
 

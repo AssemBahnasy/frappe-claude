@@ -1,30 +1,41 @@
 ---
 name: spec-setup
-description: Set up spec-driven development in a Frappe app's `.claude/` folder - PRDs, open questions, TDRs, engineering and tasks - from frappe-claude's templates; or move an existing app to it; or check an app's copy against the current method. Use when the user says "set up specs", "spec-driven", "/spec-setup <app>", "start PRDs for this app", or starts a new app that should be built spec first.
-argument-hint: "<app> [new | adopt | check]"
+description: Set up spec-driven development in a Frappe app's `.claude/` folder - PRDs, open questions, TDRs, engineering and tasks - from frappe-claude's templates; give a module its own scope of specs; restructure an app's specs into module scopes with prefixed IDs; move an existing app to the method; or check an app's copy against the current method (scopes, prefixed IDs). Use when the user says "set up specs", "spec-driven", "/spec-setup <app>", "start PRDs for this app", "specs per module", or starts a new app that should be built spec first.
+argument-hint: "<app> [new | adopt | add-module <Module> | restructure | check]"
 ---
 
 # Set up spec-driven development
 
-The method is [../../rules/spec-driven.md](../../rules/spec-driven.md). The templates are in
-[templates/claude/](templates/README.md), laid out exactly as they land in `<bench>/apps/<app>/.claude/`. They are copied,
-not linked, so the specs travel with the app's repo and read the same to anyone without frappe-claude.
+The method is [../../rules/spec-driven.md](../../rules/spec-driven.md): its Scopes and Spec IDs sections decide the
+layout and the IDs. The templates are in [templates/](templates/README.md), laid out exactly as they land in
+`<bench>/apps/<app>/.claude/`. They are copied, not linked, so the specs travel with the app's repo and read the same
+to anyone without frappe-claude.
 
 ## Rules
 
-1. Never overwrite or delete a file in the app without the owner's yes; show what would change first.
-2. Replace every placeholder: `<app>` (the app's name), `<date>` (today), `<method>` (the version line in
-   `templates/README.md`). Leave the indexes empty: no PRD, question, TDR or task is invented.
-3. A project's own facts (its suite, apps, languages, glossary) stay in the project's rules; the app's
+1. Never overwrite, move or delete a file in the app without the owner's yes; show what would change first.
+2. Replace every placeholder (the table in `templates/README.md`). Leave the indexes empty: no PRD, question, TDR or
+   task is invented.
+3. A prefix is proposed, never chosen alone: three capital letters, unique in the app, never the start of one of its
+   naming series or `autoname` formats. Read those first:
+
+   ```bash
+   cd <bench>/apps/<app>
+   grep -rhoE '"(autoname|options)": "[A-Z]{2,5}-' --include=*.json <app> | sed 's/.*"//' | sort -u
+   ```
+
+4. A project's own facts (its suite, apps, languages, glossary) stay in the project's rules; the app's
    `.claude/README.md` links to them, never copies them.
-4. Leave everything uncommitted unless the owner asks.
+5. Leave everything uncommitted unless the owner asks.
 
 ## new: a new app
 
 1. Check `<bench>/apps/<app>/.claude/` does not hold these folders yet; if it does, use `check`.
-2. Copy `templates/claude/` into `.claude/`, filling the placeholders.
-3. Add one line to `docs/README.md`, if the app has one: frozen during development, specs in `../.claude/`.
-4. Report the tree created, then ask the owner to describe the business in their own words: the first PRDs are
+2. Propose the app's prefix (rule 3) and get the owner's yes.
+3. Copy `templates/claude/` into `.claude/`, filling the placeholders. The scopes table lists every module of
+   `<app>/modules.txt`, each in the app's scope.
+4. Add one line to `docs/README.md`, if the app has one: frozen during development, specs in `../.claude/`.
+5. Report the tree created, then ask the owner to describe the business in their own words: the first PRDs are
    written from that, every one Assumed, every assumption an open question.
 
 ## adopt: an existing app
@@ -36,9 +47,48 @@ not linked, so the specs travel with the app's repo and read the same to anyone 
 4. Walk the questions with the owner one by one. Remove old plan files only once the owner confirms that everything
    in them is now in a PRD, TDR or question (git history keeps them).
 
+## add-module: give a module its own scope
+
+1. Check the module is in `<app>/modules.txt`; its folder is its code folder (`<app>/<module_folder>/`).
+2. Propose its prefix (rule 3) and get the owner's yes.
+3. Create `.claude/<module_folder>/`: `templates/module/README.md` as its `README.md`, and the four folders of
+   `templates/claude/` beside it, filled for the module. Update its row in the app's scopes table.
+4. List the specs of the app's scope that decide this module (PRDs, TDRs, open questions, tasks, its ERD file), one
+   line each with the reason, and leave the ones spanning modules where they are. A Done task that spans modules
+   stays where it is; it is never split.
+5. On the owner's yes, move them with `git mv` (history follows them), their IDs unchanged; a spec numbered before
+   prefixes gains the module's prefix now, its number unchanged. Move their index rows, rewrite their citations
+   (step 4 of `restructure`), fix every relative link that pointed to them, and run `check`.
+
+## restructure: move an app's specs into module scopes, in one pass
+
+For an app whose specs were never split by module (all in `.claude/`), or were split by hand into folders that are
+not module scopes, or numbered without prefixes. The decisions stay as written; only folders, prefixes and links
+change.
+
+1. **Read** every spec wherever it is, every module of `modules.txt`, and the app's naming series (rule 3).
+2. **Propose one table** for the owner: each scope (the app's, and each module that gets one) with its folder and
+   prefix; then each spec (PRD, question, TDR, task, ERD file) with its scope and the reason. A spec spanning modules
+   goes to the app's scope; a Done task that spans modules stays whole. A hand-made folder maps to the module it
+   covers, or is split by spec when it covers several.
+3. **On the owner's yes**, create the missing scopes from the templates, `git mv` each spec into place, and give each
+   spec numbered before prefixes its new scope's prefix, its number unchanged. Rebuild each scope's indexes and next
+   free numbers, and the scopes table.
+4. **Rewrite the citations** in the specs and in the code (`grep -rnE '\b[PQTS]0[0-9]{2}\b' <app> .claude`) to the
+   full IDs. A citation naming its old folder ("operation P012") maps directly; one naming none is read by where it
+   stands, and asked when it could mean more than one scope, never guessed. Old commit messages stay as they are.
+5. Fix every relative link, then run `check` and report what moved.
+
 ## check: an app already set up
 
-1. Compare each README and template in the app's `.claude/` with `templates/claude/`, and the app's method version with
-   `templates/README.md`.
-2. Report each difference: a newer method rule, or the app's own deliberate change (keep that).
-3. Update only what the owner approves; update the app's method version line.
+1. **Method.** Compare each scope's README files and templates with the templates (the app's with `claude/`, each
+   module's with `module/README.md` and `claude/`), and the method version with `templates/README.md`. Report each
+   difference: a newer method rule, or the app's own deliberate change (keep that).
+2. **Scopes.** Every module of `modules.txt` has one row in the scopes table; each module folder exists; each prefix
+   passes rule 3 against today's naming series.
+3. **IDs.** Every spec file, index row and citation has the form `<PFX>-<kind><nnn>`. Specs numbered before prefixes
+   gain, once, their scope's prefix with their number unchanged (`rules/spec-driven.md`, Spec IDs, rule 5). Settle
+   their scope first: when some of them belong to a module's scope, or sit in hand-made folders, run `restructure`
+   instead, so none takes the app's prefix and then keeps it in a module. Otherwise list the renames and the
+   citations to rewrite (`restructure` step 4).
+4. Update only what the owner approves; update the app's method version line.

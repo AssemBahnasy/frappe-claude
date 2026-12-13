@@ -1,6 +1,6 @@
 # Data model
 
-The ERD of `<app>`, drawn from confirmed decisions only. Not drawn yet: it is drawn once the PRDs and TDRs it rests on
+The ERD of `<scope>`, drawn from confirmed decisions only. Not drawn yet: it is drawn once the PRDs and TDRs it rests on
 are settled, step by step.
 
 When drawn, this folder holds one file per concern, and this README only indexes them:
@@ -8,7 +8,7 @@ When drawn, this folder holds one file per concern, and this README only indexes
 | File | Holds |
 |---|---|
 | `overview.md` | How the modules' DocTypes connect, and the conventions every file here follows |
-| `<module>.md` | One per module of the app: its DocTypes as a Mermaid `erDiagram`, and the choices below |
+| `<module>.md` | One per module of this scope: its DocTypes as a Mermaid `erDiagram`, and the choices below. A module with a scope of its own keeps its file there, linked from the app's overview |
 | `locks.md` | Where two users could claim the same record at once, and the lock that prevents it |
 
 Each module file shows, for each DocType (built or planned):

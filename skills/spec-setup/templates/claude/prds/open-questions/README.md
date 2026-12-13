@@ -14,7 +14,7 @@ A topic file holds only questions of its own topic. A new question whose topic h
 place in another topic's file. A topic file left with no open question is removed and its row dropped; its answers
 stay in [closed.md](closed.md) under the same topic.
 
-**From** says where a question came from: `this setup` arose while writing PRDs; `follows Q…` from an answer; other
-sources are named here as they appear.
+**From** says where a question came from: `this setup` arose while writing PRDs; `follows <PFX>-Q…` from an answer;
+other sources are named here as they appear.
 
-Next free number: Q001.
+Next free number: <PFX>-Q001.

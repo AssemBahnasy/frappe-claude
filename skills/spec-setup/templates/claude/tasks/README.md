@@ -1,13 +1,13 @@
 # Tasks
 
-The work queue: one problem per task (`S0xx`, a step), planned from confirmed PRDs and TDRs with the `plan-task`
-skill, reviewed with the `groom-task` skill when it has waited, built with the `implement-task` skill. No task is
-planned before the PRDs and TDRs it serves are settled.
+The work queue of `<scope>`: one problem per task (`<PFX>-S0xx`, a step), planned from confirmed PRDs and TDRs
+with the `plan-task` skill, reviewed with the `groom-task` skill when it has waited, built with the `implement-task`
+skill. No task is planned before the PRDs and TDRs it serves are settled.
 
 | Task | Name | Status | Depends on | Serves |
 |---|---|---|---|---|
 
-Next free number: S001.
+Next free number: <PFX>-S001.
 
 ## Statuses
 
@@ -31,7 +31,10 @@ A task is Ready only when all five hold:
 
 ## Rules
 
-- Numbers are never reused or renumbered; the template is [_template.md](_template.md).
+- An ID is written whole everywhere (code comments and commits too), never renumbered or re-prefixed; a dropped one is
+  never reused (`rules/spec-driven.md`, Spec IDs). The template is [_template.md](_template.md).
+- A task belongs to this scope only. Work that also touches another module's scope is one task there too, the later
+  depending on the earlier by its full ID; a spec of another scope is cited by its full ID and linked.
 - A task cites its PRD's acceptance criteria and adds only technical checks; it never copies them.
 - A task never changes a decision: a change goes to the owner, then to the PRD or TDR (edited in place while no Done
   task serves it, else a new one that supersedes it: `rules/spec-driven.md` rule 2).

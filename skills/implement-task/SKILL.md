@@ -1,14 +1,15 @@
 ---
 name: implement-task
 description: Build one Ready task of a spec-driven Frappe app - check the readiness gate, audit the code, build bottom-up the Frappe way, verify on the bench, check every acceptance criterion, stop for review, and mark it Done once CI passes on its pushed commit. Use when the user says "/implement-task S001", "build S001", "implement the next task".
-argument-hint: "<app> <S0xx>"
+argument-hint: "<app> <PFX-S0xx>"
 ---
 
 # Implement a task
 
 The app's rules are in `<bench>/apps/<app>/.claude/README.md` (read it first: it may override frappe-claude's, such
-as `docs/` frozen during development). The task is `.claude/tasks/S0xx-<name>.md`; the readiness gate is in
-`.claude/tasks/README.md`.
+as `docs/` frozen during development). The task is `tasks/<PFX>-S0xx-<name>.md` in the folder its prefix names
+in the scopes table (`.claude/`, or `.claude/<module_folder>/`); the readiness gate is in that `tasks/README.md`.
+Commits and code comments cite the task by its full ID.
 
 ## Rules
 

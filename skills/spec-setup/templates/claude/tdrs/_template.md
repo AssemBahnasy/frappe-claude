@@ -1,8 +1,8 @@
-# T0xx · <the technical decision in a few words>
+# <PFX>-T0xx · <the technical decision in a few words>
 
 | Status | Date | Decided by | Serves |
 |---|---|---|---|
-| Assumed | YYYY-MM-DD | Owner | [P0xx](../prds/P0xx-name.md) |
+| Assumed | YYYY-MM-DD | Owner | [<PFX>-P0xx](../prds/<PFX>-P0xx-name.md) |
 
 ## Decision
 

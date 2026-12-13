@@ -77,8 +77,8 @@ Skills: `bench-verify`, `new-doctype`, `new-endpoint`, `new-report`, `new-patch`
 `translations`, `app-navigation`, `frappe-vue`, `frappe-multiselect-checkbox-editor`,
 `frappe-desk-icons`, `app-docs`, `frappe-source`, `bench-apps` (get, update or pin an app on a
 bench), `commit` (user only).
-For an app built spec first (its `.claude/README.md` lists `prds/`, `tdrs/`, `tasks/`): `spec-setup` (start, adopt
-or check), then `plan-task`, `groom-task`, `implement-task`.
+For an app built spec first (its `.claude/README.md` lists `prds/`, `tdrs/`, `tasks/`): `spec-setup` (start, adopt,
+add a module's scope, restructure into module scopes, or check), then `plan-task`, `groom-task`, `implement-task`.
 Agent: `frappe-reviewer`, to review uncommitted changes before asking the user for review.
 
 ## Keeping this current

@@ -1,8 +1,8 @@
-# S0xx · <one problem in a few words>
+# <PFX>-S0xx · <one problem in a few words>
 
 | Status | Depends on | Serves |
 |---|---|---|
-| To Do | S0xx, … (or —) | [P0xx](../prds/P0xx-name.md), [T0xx](../tdrs/T0xx-name.md) |
+| To Do | <PFX>-S0xx, … (or —) | [<PFX>-P0xx](../prds/<PFX>-P0xx-name.md), [<PFX>-T0xx](../tdrs/<PFX>-T0xx-name.md) |
 
 ## What
 
@@ -10,7 +10,7 @@ One problem, in one sentence: a business case, a gap or a bug.
 
 ## Why
 
-The PRD rules it carries out ("P012 rules 2–4"), or the code it fixes.
+The PRD rules it carries out ("<PFX>-P012 rules 2–4"), or the code it fixes.
 
 ## How
 
@@ -26,7 +26,7 @@ Numbered, bottom-up in Frappe's order, only the layers it touches, each naming i
 
 ## Acceptance criteria
 
-- From the PRD: "P012 criteria 1–3" (cited, not copied).
+- From the PRD: "<PFX>-P012 criteria 1–3" (cited, not copied).
 - Technical: migrate passes; a test for each criterion passes; …
 
 ## Blockers

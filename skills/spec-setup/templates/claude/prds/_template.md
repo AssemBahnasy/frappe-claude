@@ -1,4 +1,4 @@
-# P0xx · <the decision in a few words>
+# <PFX>-P0xx · <the decision in a few words>
 
 | Status | Date | Decided by |
 |---|---|---|
@@ -14,7 +14,7 @@ Only reasons the owner gave or a cited source states. Leave out if none.
 
 ## Rules
 
-1. One business rule each, numbered, with where it was agreed (Q0xx, owner, date). Links go inside the rule they
+1. One business rule each, numbered, with where it was agreed (<PFX>-Q0xx, owner, date). Links go inside the rule they
    support; an earlier PRD this one replaces is a rule too.
 
 ## Acceptance criteria

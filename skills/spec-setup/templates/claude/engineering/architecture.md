@@ -1,7 +1,7 @@
 # Architecture
 
-Where each part of `<app>` lives, built or planned. The layers and what each may call are frappe-claude's
-`architecture.md`; this file only places `<app>`'s parts in them. Drawn from confirmed decisions only.
+Where each part of `<scope>` lives, built or planned. The layers and what each may call are frappe-claude's
+`architecture.md`; this file only places `<scope>`'s parts in them. Drawn from confirmed decisions only.
 
 ## Modules
 
