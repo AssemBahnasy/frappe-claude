@@ -11,8 +11,10 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 ~/frappe-claude/install.sh
 ```
 
-The script links `rules/` to `~/.claude/rules/frappe`, each skill to `~/.claude/skills/<name>` and
-each agent to `~/.claude/agents/`. Run it again after a pull that adds a skill or an agent.
+The script links `rules/` to `~/.claude/rules/frappe`, each skill to `~/.claude/skills/<name>`,
+each agent to `~/.claude/agents/` and each hook to `~/.claude/hooks/`, and registers the hooks in
+`~/.claude/settings.json` (once; other settings are kept). Run it again after a pull that adds a
+skill, an agent or a hook.
 
 ## Update
 
@@ -29,6 +31,7 @@ Edits made through the links land in this repo: commit and push them to reach th
 | `rules/` | Index and rules, loaded in every session (`paths:` rules on matching files) |
 | `skills/` | Recipes, invoked as `/<name>` |
 | `agents/` | `frappe-reviewer` |
+| `hooks/` | `block-app-shell-edits.py`: refuses `sed -i`, `perl -i`, `awk -i inplace` on files in a bench's `apps/`, so edits go through Read/Edit and the path rules load |
 
 ## Building an app spec first
 

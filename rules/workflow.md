@@ -7,6 +7,11 @@
   meaning, a link between two apps, or a new screen is proposed first (fields table or
   mockup) and built only once approved.
 - **UI needs an approved mockup** before any implementation code ([ui.md](ui.md)).
+- **Open app files with Read, change them with Edit or Write**, never with `cat`, `sed`, `awk`
+  or a script. The path rules (python.md, api.md, doctypes.md, doctype-layout.md,
+  form-scripts.md) load only when Read, Edit or Write touches a matching file; Bash skips them.
+  Searching with `grep` is fine; Read the file before changing it. Files a Frappe command writes
+  (migrate, `bench build`, the DocType exporter) are exempt.
 - **Look up how Frappe does it now** before any build, creation or customisation: official docs,
   the bench's Frappe after checking its version, then official apps at a matching version
   ([frappe-way.md](frappe-way.md), `/frappe-source`). Cite the file or function in the docs.
