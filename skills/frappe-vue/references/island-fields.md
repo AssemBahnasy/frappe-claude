@@ -52,6 +52,8 @@ mounted when the next record of the DocType opens, so key data on `name`.
 - **Load when on screen.** The form mounts every Vue Component as it loads, whatever the tab;
   fetch when an `IntersectionObserver` sees the element (ERPNext `useOnScreenCall`).
 - **Desk only.** The loader is in `desk.bundle.js`; web forms do not draw it.
+- **A missing island shows a note.** When `options` names an island the site lacks, the field
+  reads '"<name>" is not available on this site.' (`vue_component.js: render_unavailable`).
 - **The island must be built before the field is added.** Saving the DocType throws
   "Island … is not on this site" (`doctype.py: check_vue_component_options`); install,
   patches and fixtures skip the check.

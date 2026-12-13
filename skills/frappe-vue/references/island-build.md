@@ -77,6 +77,8 @@ await buildIslands({
 - Output in `sites/assets/{app}/dist/island/`, keys `{app}.{feature}.island.js|css`.
 - One stylesheet per app; Tailwind scans the modules in the bundle (no `content`).
 - Warns over `budget` (default 2 MB JS + CSS per island); pin it after the first build.
+- Other options (16.65.0, `ui/vite/island/index.js: buildIslands`): `tailwindPlugins`,
+  `forbiddenImports` (fail the build on a matching import), `allowUnscanned`, `plugins`.
 
 ## Running it
 

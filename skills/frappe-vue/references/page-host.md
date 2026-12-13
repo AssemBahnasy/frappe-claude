@@ -319,12 +319,12 @@ Keep components presentational; put load/save/mutation logic in the store.
 
 ## 5. Sidebar + breadcrumb (v16 desk)
 
-Nothing to add. Checked in Frappe 16.60.1:
+Nothing to add. Checked in Frappe 16.60.1, re-checked on 16.65.0:
 
 - **Sidebar:** the resolver reads a Page route's first segment as the entity, since every
   Page is in `frappe.boot.page_info` (`ui/sidebar/sidebar.js → entity_from_route`). So
   `{page-name}/<name>` opens in the Workspace Sidebar that lists the page (an item with
-  `link_type: Page`, `link_to: {page-name}`) and stays there when the record changes.
+  `item_type: Page`, `link_to: {page-name}`; `link_type` before 16.63) and stays there when the record changes.
   Two Page checkboxes change that (16.60): **System Page** opens with no sidebar, and
   **Shared Page** opens in whichever sidebar is on screen (`router.js: page_info_for`).
 - **Breadcrumb:** the trail belongs to the page object (`ui/page.js → set_breadcrumbs`).

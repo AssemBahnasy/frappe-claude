@@ -30,14 +30,17 @@ export const mount = (el, context) => mountVueIsland(el, { ...context, component
 
 `mountVueIsland` opens the shadow root, adopts the app's one stylesheet, mirrors the desk
 theme, gives frappe-ui overlays a portal inside the root, installs a memory router and calls
-`SetVueGlobals`. Pass `configure: (app) => app.use(createPinia())` for plugins.
+`SetVueGlobals`. Pass `configure: (app) => app.use(createPinia())` for plugins, and `routes` (with
+`history`, a memory history by default) for an island with its own router (`ui/island/mount.js`).
 
 ## Inside an island
 
 - `__()`, `frappe.*` and desk dialogs (`frappe.ui.Dialog`, `frappe.confirm`) work: the dialogs
   render in `<body>`, outside the root. ERPNext's islands read `const __ = window.__`.
-- `useHost()` (`@framework/ui/island`) gives `locale`, `timezone`, `user`, `theme`,
-  `navigate(route)`, `format(value, df, doc)`, `developer_mode`. Navigate with
+- `useHost()` (`@framework/ui/island`) gives `locale`, `timezone`, `user`, `base_url`, `theme`,
+  `navigate(route)`, `format(value, df, doc)`, `format_axis_number(value, df, doc)`,
+  `developer_mode`, `first_day_of_the_week` (`ui/island/context.js`, filled by `loader.js:
+  build_desk_context`). Navigate with
   `host.navigate`: a plain `<a>` inside the root reloads the page.
 - Style with frappe-ui and Tailwind classes. Desk CSS does not cross the shadow boundary.
 - Live updates (16.62+): `@framework/ui/socket` gives `getSocketInstance()` and

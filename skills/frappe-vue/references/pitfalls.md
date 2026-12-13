@@ -63,9 +63,11 @@ the wrapper whenever options are non-empty.
 ## Loading and data
 
 ### 10. Loading a record
-**Symptom:** "Loading..." forever when the user lacks permission or the record is gone.
-**Cause:** `model/model.js → frappe.model.with_doc` resolves only on success.
-**Fix:** `await frappe.db.get_doc(...)`. It rejects on failure and syncs `locals`.
+**Symptom:** "Loading..." forever when the user lacks permission.
+**Cause:** `frappe.model.with_doc` rejects on a 403 or 404 (`model/model.js`), except a 403 whose
+only server message is "Not permitted": `request.js` (`statusCode[403]`) returns before the error
+callback, so the promise never settles. It also answers from `locals` when cached.
+**Fix:** `await frappe.db.get_doc(...)`, in a `try`, and show the failure yourself.
 
 ### 11. Editing the object in `locals`
 **Symptom:** unsaved edits appear in the form view of the same record.
@@ -90,7 +92,8 @@ frappe's (`esbuild/esbuild.js` NODE_PATHS). Frappe ships `vue`, `pinia`,
 `sortablejs`, `@headlessui/vue`, `frappe-charts` and `frappe-datatable`.
 **Fix:** import those directly. Add other packages to the **app-root**
 `package.json`, then run `yarn` at the app root. For charts call `frappe.ui.chart(el, config)`
-instead of `frappe.Chart` / `frappe.utils.make_chart`, which warn as deprecated since 16.60.
+instead of `frappe.Chart` / `frappe.utils.make_chart` / `frappe.ui.RealtimeChart`, which warn as
+deprecated since 16.60 (`ui/chart.js`).
 It takes the same frappe-charts config, returns `{ update, destroy, ready }`, and draws
 frappe-charts only while System Settings "Use Classic Charts" is on.
 
@@ -103,12 +106,13 @@ to lazy bundles. Since v16.51 Leaflet is `leaflet.bundle.js` + `leaflet.bundle.c
 `Promise.all([frappe.require("leaflet.bundle.js"), frappe.require("leaflet.bundle.css"), frappe.require("{app}_{feature}.bundle.js")])`.
 Check `frappe/public/js/libs.bundle.js` before relying on any global.
 
-**Load each asset set through one shared promise.** `frappe.require` marks a file loaded only
-after it finishes (`frappe/public/js/frappe/assets.js → load_asset`), so two calls made close
-together each add a `<script>` and the library **runs twice**. For Leaflet, the map then comes
-from one copy and its layers from another, so lines and polygons fail with `reading 'x'`.
-Frappe v16.51's Geolocation field calls `frappe.require` on every refresh, so refreshing it
-while Leaflet is still loading (e.g. `frm.disable_form()` in `refresh`) runs Leaflet again. Cache the promise in the controller and reset
+**Before 16.63.0, load each asset set through one shared promise.** From 16.63.0 `frappe.require`
+shares one load per file while it is in flight (`assets.js: load_asset`, `_loading`), and this
+is not needed. Before, it marked a file loaded only after it finished, so two calls made close
+together each added a `<script>` and the library **ran twice**. For Leaflet, the map then came
+from one copy and its layers from another, so lines and polygons failed with `reading 'x'`.
+The Geolocation field calls `frappe.require` on every refresh, so refreshing it while Leaflet
+was still loading (e.g. `frm.disable_form()` in `refresh`) ran Leaflet again. On those benches, cache the promise in the controller and reset
 it in the dev `hot_update` callback (page-host.md §2). For a Geolocation field holding a line,
 share its `load_lib()` the same way in the form's `setup` event.
 
@@ -124,7 +128,8 @@ Page JSON needs `bench --site <site> migrate`.
 **Fix:** `<style scoped>` + Frappe CSS variables + Bootstrap classes.
 
 ### 18. Accent colour variable
-**Fix:** `var(--primary-color)`. There is no `--primary` in Frappe's SCSS.
+**Fix:** `var(--primary-color)`, Frappe's theme variable. `--primary` is Bootstrap 4's fixed
+`#171717` and does not follow dark mode (checked in the 16.65.0 desk bundle).
 
 ## Permissions
 

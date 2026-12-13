@@ -7,7 +7,7 @@ description: Build Vue 3 UI inside the Frappe/ERPNext desk (v15/v16) — classic
 
 Two families. **Classic**: a bundle mounts Vue into desk's DOM (page, form or dialog host).
 **Islands**: a Vue app with its own Vue and frappe-ui in a shadow root, mounted by desk. Verified
-on Frappe 16.60.1; islands are absent on 16.56.0 and older, so check the bench first
+on Frappe 16.60.1, re-checked on 16.65.0; islands are absent on 16.56.0 and older, so check the bench first
 ([references/islands.md](references/islands.md)).
 
 ## Pick the host
