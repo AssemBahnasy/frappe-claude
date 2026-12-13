@@ -50,7 +50,21 @@ Open the form, list or page at `http://<site>:<port>/desk/...`, in each language
 ships (`/desk/...?_lang=<lang>` or the user's language setting), light and dark. Use the browser skill
 available in the session; if there is none, give the user the exact URLs and what to look for.
 
-## 5. Report
+## 5. CI (once the change is pushed)
+
+The test site can hide what a fresh site shows ([testing.md](../../rules/testing.md)), so a pushed change is
+verified on CI too:
+
+```bash
+cd <bench>/apps/<app>
+gh run list -L 3                  # the newest run tests the whole branch
+gh run watch <id> --exit-status   # wait for it
+gh run view <id> --log-failed     # on a failure: the errors
+```
+
+Not pushed yet: say so in the report; the change is not done until this step passes.
+
+## 6. Report
 
 One short table: step, command, result (pass / fail with the key error line). Then stop for
 review.

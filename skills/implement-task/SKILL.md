@@ -1,6 +1,6 @@
 ---
 name: implement-task
-description: Build one Ready task of a spec-driven Frappe app - check the readiness gate, audit the code, build bottom-up the Frappe way, verify on the bench, check every acceptance criterion, mark it Done and stop for review. Use when the user says "/implement-task S001", "build S001", "implement the next task".
+description: Build one Ready task of a spec-driven Frappe app - check the readiness gate, audit the code, build bottom-up the Frappe way, verify on the bench, check every acceptance criterion, stop for review, and mark it Done once CI passes on its pushed commit. Use when the user says "/implement-task S001", "build S001", "implement the next task".
 argument-hint: "<app> <S0xx>"
 ---
 
@@ -12,8 +12,9 @@ as `docs/` frozen during development). The task is `.claude/tasks/S0xx-<name>.md
 
 ## Rules
 
-1. **Start only when the gate passes.** Otherwise list what is missing (open questions, tasks not Done, an Assumed
-   PRD or TDR, criteria not confirmed, a mockup not approved) and stop.
+1. **Start only when the gate passes** and CI on the default branch is green (`gh run list -L 3`). Otherwise list
+   what is missing (open questions, tasks not Done, an Assumed PRD or TDR, criteria not confirmed, a mockup not
+   approved, a red CI run with its failing tests) and stop.
 2. **Build only what the task says.** Anything unexpected mid-way (a rule the specs do not cover, code that differs
    from the task, a Frappe limit) stops the build: ask ("I found X; carry on this way?", AskUserQuestion) and record
    the answer in the shared question list.
@@ -38,6 +39,8 @@ as `docs/` frozen during development). The task is `.claude/tasks/S0xx-<name>.md
    on the project's test site, and for UI the browser in light and dark mode and each language the project ships.
 7. **Check each acceptance criterion** with its evidence: the test that proves it, or the browser check. A criterion
    not met keeps the task In Progress.
-8. **Finish:** mark Done in the task and its index row, update `engineering/`, and report what was built, each
-   criterion with its evidence and the verify output. A failed step is reported with its output, never called passed.
-   Stop for review.
+8. **Report and stop for review:** update `engineering/`, and report what was built, each criterion with its
+   evidence and the verify output. A failed step is reported with its output, never called passed. The task stays
+   In Progress.
+9. **Done after CI.** Once the owner has the code committed and pushed, watch its CI run (the `bench-verify` skill,
+   step 5). Green: mark Done in the task and its index row. Red: fix it first; the task stays In Progress.

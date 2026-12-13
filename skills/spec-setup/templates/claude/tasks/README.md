@@ -16,7 +16,7 @@ Next free number: S001.
 | To Do | Planned |
 | Ready | Passes the readiness gate |
 | In Progress | Being built |
-| Done | Every acceptance criterion met and checked |
+| Done | Every acceptance criterion met and checked, and CI green on its pushed commit |
 | Blocked | A question, a task it depends on, or a mockup is still open |
 
 ## Readiness gate
@@ -36,5 +36,7 @@ A task is Ready only when all five hold:
 - A task never changes a decision: a change goes to the owner, then to the PRD or TDR (edited in place while no Done
   task serves it, else a new one that supersedes it: `rules/spec-driven.md` rule 2).
 - A Ready or In Progress task whose PRD or TDR changes goes back to the `groom-task` skill before it is built on.
-- Done means built, verified (the `bench-verify` skill), `../engineering/` updated, and stopped for the owner's review.
-  Nothing is committed unless the owner asks.
+- Done means built, verified (the `bench-verify` skill), `../engineering/` updated, reviewed by the owner, pushed, and
+  CI green on that commit (a fresh site; the test site can hide what one shows). Until then the task stays In
+  Progress. Nothing is committed unless the owner asks.
+- While CI on the default branch is red, fixing it comes before any new task.

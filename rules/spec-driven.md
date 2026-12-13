@@ -30,7 +30,9 @@ tasks/         the work queue (S0xx), one problem each: skills plan-task → gro
 5. **The ERD and the tasks wait** until the PRDs and TDRs they rest on are settled.
 6. **Readiness gate.** A task is built only when its questions are closed, the tasks it depends on are Done, its PRDs
    and TDRs are Confirmed, those PRDs' acceptance criteria are confirmed, and any UI it builds has an approved mockup.
-7. **Each acceptance criterion becomes a test.**
+7. **Each acceptance criterion becomes a test, and Done means CI is green.** A task is Done only once its commit is
+   pushed and CI passes on it (a fresh site, [testing.md](testing.md)); until then it stays In Progress. While CI on
+   the default branch is red, fixing it comes before any new task.
 8. **`docs/` is frozen during development** (an exception to [docs.md](docs.md)): the specs hold the decisions and the
    code what is built. At release `docs/` is written from both (the `app-docs` skill), each page naming the PRDs and
    TDRs it comes from; after release a change updates its spec, the code and `docs/` together.

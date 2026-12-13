@@ -32,3 +32,11 @@
 - CI (`.github/workflows/ci.yml`) installs the app on a fresh site and runs its tests; it does
   not install other apps unless the workflow says so. When an app gains `required_apps`,
   update its CI to get those apps too.
+- **CI is the judge, not the test site.** A site migrated for months keeps the columns of dropped fields (Frappe
+  never drops them) and records its install once failed to make, so a test can pass there and fail on a fresh
+  site. After a push, read its run (`gh run list -L 3`, `gh run watch <id>`); each run tests the whole branch, so
+  the newest finished one is the branch's state. A change is done only when that run is green.
+- Tests needing what a real site has after ERPNext's setup wizard (its UOMs, a Company) get it from the app's
+  `before_tests` hook, as ERPNext and HRMS do (`hrms/tests/test_utils.py: before_tests`). Frappe runs only the
+  tested app's hook (`testing/environment.py: _run_before_test_hooks`), so ERPNext's never runs for another app.
+  No test relies on another having run first.
