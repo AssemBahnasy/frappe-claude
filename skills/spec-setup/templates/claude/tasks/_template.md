@@ -28,6 +28,7 @@ Numbered, bottom-up in Frappe's order, only the layers it touches, each naming i
 
 - From the PRD: "<PFX>-P012 criteria 1–3" (cited, not copied).
 - Technical: migrate passes; a test for each criterion passes; …
+- CI green on its pushed commit: run <id> on `<commit>` (<date>). Filled when the task is marked Done, never before.
 
 ## Blockers
 

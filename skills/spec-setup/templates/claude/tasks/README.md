@@ -41,5 +41,6 @@ A task is Ready only when all five hold:
 - A Ready or In Progress task whose PRD or TDR changes goes back to the `groom-task` skill before it is built on.
 - Done means built, verified (the `bench-verify` skill), `../engineering/` updated, reviewed by the owner, pushed, and
   CI green on that commit (a fresh site; the test site can hide what one shows). Until then the task stays In
-  Progress. Nothing is committed unless the owner asks.
+  Progress. The task's last acceptance criterion records the run: its id and commit. Nothing is committed unless the
+  owner asks.
 - While CI on the default branch is red, fixing it comes before any new task.

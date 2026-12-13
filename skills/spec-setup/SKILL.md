@@ -1,6 +1,6 @@
 ---
 name: spec-setup
-description: Set up spec-driven development in a Frappe app's `.claude/` folder - PRDs, open questions, TDRs, engineering and tasks - from frappe-claude's templates; give a module its own scope of specs; restructure an app's specs into module scopes with prefixed IDs; move an existing app to the method; or check an app's copy against the current method (scopes, prefixed IDs). Use when the user says "set up specs", "spec-driven", "/spec-setup <app>", "start PRDs for this app", "specs per module", or starts a new app that should be built spec first.
+description: Set up spec-driven development in a Frappe app's `.claude/` folder - PRDs, open questions, TDRs, engineering and tasks - from frappe-claude's templates; give a module its own scope of specs; restructure an app's specs into module scopes with prefixed IDs; move an existing app to the method; or check an app's copy against the current method (scopes, prefixed IDs, Done tasks' green CI). Use when the user says "set up specs", "spec-driven", "/spec-setup <app>", "start PRDs for this app", "specs per module", or starts a new app that should be built spec first.
 argument-hint: "<app> [new | adopt | add-module <Module> | restructure | check]"
 ---
 
@@ -113,4 +113,20 @@ change.
    their scope first: when some of them belong to a module's scope, or sit in hand-made folders, run `restructure`
    instead, so none takes the app's prefix and then keeps it in a module. Otherwise list the renames and the
    citations to rewrite (`restructure` step 4).
-4. Update only what the owner approves; update the app's method version line.
+4. **Done tasks.** A task is Done only with a green CI run recorded in it (`rules/spec-driven.md` rule 7). In every
+   scope, list the Done tasks, those without a CI line, and each line's run:
+
+   ```bash
+   cd <bench>/apps/<app>
+   done=$(grep -rlE '^\| Done \|' .claude --include='*-S[0-9][0-9][0-9]-*.md')
+   grep -LE 'CI green .*run [0-9]+ on `[0-9a-f]{7,40}`' $done          # Done with no CI line
+   grep -hoE 'run [0-9]+ on `[0-9a-f]{7,40}`' $done | sort -u          # the runs to verify
+   gh run view <id> --json conclusion,headSha --jq '"\(.conclusion) \(.headSha)"'
+   ```
+
+   Report each Done task whose line is missing, whose run is not `success`, or whose run's commit is not the one
+   written, and each whose status in its file and its index row differ. Never mark one Done or take it back alone: for
+   each, the owner chooses between recording a green run and setting it back to In Progress. A task Done before this
+   rule may record a later green run on the default branch whose commit contains its code
+   (`git merge-base --is-ancestor <task commit> <run commit>`), written "run <id> on `<commit>`, which includes it".
+5. Update only what the owner approves; update the app's method version line.

@@ -44,4 +44,5 @@ Commits and code comments cite the task by its full ID.
    evidence and the verify output. A failed step is reported with its output, never called passed. The task stays
    In Progress.
 9. **Done after CI.** Once the owner has the code committed and pushed, watch its CI run (the `bench-verify` skill,
-   step 5). Green: mark Done in the task and its index row. Red: fix it first; the task stays In Progress.
+   step 5). Green: fill the task's CI line ("CI green on its pushed commit: run <id> on `<commit>` (<date>)"), then
+   mark Done in the task and its index row. Red: fix it first; the task stays In Progress.
