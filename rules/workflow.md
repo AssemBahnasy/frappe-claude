@@ -11,7 +11,8 @@
   or a script. The path rules (python.md, api.md, doctypes.md, doctype-layout.md,
   form-scripts.md) load only when Read, Edit or Write touches a matching file; Bash skips them.
   Searching with `grep` is fine; Read the file before changing it. Files a Frappe command writes
-  (migrate, `bench build`, the DocType exporter) are exempt.
+  (migrate, `bench build`, the DocType exporter) are exempt, and so is the citation rewrite of the
+  `spec-setup` skill's `restructure` (hundreds of IDs, by a script run dry first).
 - **Look up how Frappe does it now** before any build, creation or customisation: official docs,
   the bench's Frappe after checking its version, then official apps at a matching version
   ([frappe-way.md](frappe-way.md), the `frappe-source` skill). Cite the file or function in the

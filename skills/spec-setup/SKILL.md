@@ -80,10 +80,25 @@ change.
 3. **On the owner's yes**, create the missing scopes from the templates, `git mv` each spec into place, and give each
    spec numbered before prefixes its new scope's prefix, its number unchanged. Rebuild each scope's indexes and next
    free numbers, and the scopes table.
-4. **Rewrite the citations** in the specs and in the code (`grep -rnE '\b[PQTS]0[0-9]{2}\b' <app> .claude`) to the
-   full IDs. A citation naming its old folder ("operation P012") maps directly; one naming none is read by where it
-   stands, and asked when it could mean more than one scope, never guessed. Old commit messages stay as they are.
-5. Fix every relative link, then run `check` and report what moved.
+4. **Rewrite the citations** in the specs, the code and `docs/` to the full IDs. Find them with
+   `grep -rnE '(^|[^A-Za-z0-9-])[PQTS][0-9]{3}\b' <app> docs .claude`: any first digit, since questions pass `Q099`.
+   - **Another app's IDs stay as written.** Specs ported from another app or suite cite its numbers ("the suite's
+     P040", "`core_setup` P010"); find these first (the specs' origin notes name the sources) and keep them out.
+   - **A citation that names its scope maps directly**, in every form it was written: "operation P012",
+     "Balady's P007", "operation task S023", the name and the ID split over two lines. A name with `'s`, or with
+     task, PRD or question between, is still a name.
+   - **One that names none:** in a spec it means the spec's own folder; in code, the only scope holding that number,
+     else the file's module. In a shared folder (`utils/`, `tests/`, `api/`) read it in context and list the readings
+     for the owner, never guessed.
+   - **Link targets follow the file they point to**, not the text: resolve each against the linking file's old place.
+   - A script may do this rewrite (the one exception to editing app files with Read and Edit): run it dry first, from
+     a clean tree, and check its result, code lines differing only in IDs and paths. Old commit messages stay as they
+     are.
+5. **Check, then report.** Every relative link resolves (a template's placeholder link excepted). Every prefixed ID
+   cited exists in its scope, as a file name or a question row, except next free numbers, dropped IDs and examples:
+   one that does not exist is a citation sent to the wrong scope, so read it and fix it. The only bare IDs left are
+   other apps'. Run the app's tests and lint on the changed code, then `check`, and report what moved and what was
+   corrected by hand.
 
 ## check: an app already set up
 
@@ -92,7 +107,8 @@ change.
    difference: a newer method rule, or the app's own deliberate change (keep that).
 2. **Scopes.** Every module of `modules.txt` has one row in the scopes table; each module folder exists; each prefix
    passes rule 3 against today's naming series.
-3. **IDs.** Every spec file, index row and citation has the form `<PFX>-<kind><nnn>`. Specs numbered before prefixes
+3. **IDs.** Every spec file, index row and citation has the form `<PFX>-<kind><nnn>`, and every ID cited exists in
+   its scope (`restructure` step 5 lists the exceptions). Specs numbered before prefixes
    gain, once, their scope's prefix with their number unchanged (`rules/spec-driven.md`, Spec IDs, rule 5). Settle
    their scope first: when some of them belong to a module's scope, or sit in hand-made folders, run `restructure`
    instead, so none takes the app's prefix and then keeps it in a module. Otherwise list the renames and the
