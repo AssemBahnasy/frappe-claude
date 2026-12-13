@@ -69,10 +69,14 @@ from these rules, the project wins.** If a project has none, ask for what the ta
 
 ## Recipes and agents
 
-Skills, invoked as `/<name>`: `bench-verify`, `new-doctype`, `new-endpoint`, `new-report`,
-`new-patch`, `seed-data`, `translations`, `app-navigation`, `frappe-vue`,
-`frappe-multiselect-checkbox-editor`, `frappe-desk-icons`, `app-docs`, `frappe-source`, `commit`,
-`bench-apps` (get, update or pin an app on a bench).
+Skills are invoked by the agent itself, by name with the Skill tool, whenever its task matches one;
+the rules name them "the `<name>` skill". `/<name>` is how the user starts one. `commit` is the
+exception: only the user starts it, with `/commit`.
+
+Skills: `bench-verify`, `new-doctype`, `new-endpoint`, `new-report`, `new-patch`, `seed-data`,
+`translations`, `app-navigation`, `frappe-vue`, `frappe-multiselect-checkbox-editor`,
+`frappe-desk-icons`, `app-docs`, `frappe-source`, `bench-apps` (get, update or pin an app on a
+bench), `commit` (user only).
 For an app built spec first (its `.claude/README.md` lists `prds/`, `tdrs/`, `tasks/`): `spec-setup` (start, adopt
 or check), then `plan-task`, `groom-task`, `implement-task`.
 Agent: `frappe-reviewer`, to review uncommitted changes before asking the user for review.

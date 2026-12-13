@@ -54,7 +54,7 @@ git -C apps/<app> describe --tags upstream/<branch>   # newest release on the br
 ```
 
 Read the app's `CHANGELOG.md` or GitHub releases for a large jump. For Frappe compare with
-`/frappe-source` step 2.
+step 2 of the `frappe-source` skill.
 
 ## 5. Update
 

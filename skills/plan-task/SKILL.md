@@ -29,15 +29,16 @@ the readiness gate are in `.claude/tasks/README.md` and `.claude/tasks/_template
    change the PRD or TDR (in place while no Done task serves it, else a new one that supersedes it:
    `rules/spec-driven.md` rule 2) and update `engineering/` where it changes.
 8. **Data model first.** A new or changed DocType or link is proposed as a fields table and approved before the task
-   is written; the module's file in `engineering/data-model/` is updated once approved (`/new-doctype` explains the
-   proposal).
+   is written; the module's file in `engineering/data-model/` is updated once approved (the `new-doctype` skill
+   explains the proposal).
 9. **UI needs a mockup.** A task that builds a screen links its approved mockup, or stays Blocked on it.
 10. **Indexing.** The next free `S` number; a row in `tasks/README.md`; the next free number moved on.
 
 ## Steps
 
 1. Read the request. If the scope is unclear, ask it (for example: server only, or with its form?).
-2. Read the specs and the code (rule 3), and look up how Frappe does what the task needs (`/frappe-source`).
+2. Read the specs and the code (rule 3), and look up how Frappe does what the task needs (invoke the
+   `frappe-source` skill).
 3. Run the duplicate guard (rule 6).
 4. List what is not decided. Ask the questions one by one, each with a recommendation.
 5. Write the task from `_template.md`: What, Why (the PRD rules it carries out), How (bottom-up, only the layers it

@@ -18,7 +18,7 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
 | Sidebar | `<app>/<module_folder>/sidebar/<name>/<name>.json` | `IMPORTABLE_DOCTYPES` |
 | Workspace | `<app>/<module_folder>/workspace/<name>/<name>.json` | `IMPORTABLE_DOCTYPES` |
 | Sidebar Item Type (16.63+, only for a new kind of item) | `<app>/<module_folder>/sidebar_item_type/<name>/<name>.json` | `IMPORTABLE_DOCTYPES` |
-| Icons | `<app>/public/icons/module-icons.svg` + `app_include_icons` | `/frappe-desk-icons` |
+| Icons | `<app>/public/icons/module-icons.svg` + `app_include_icons` | the `frappe-desk-icons` skill |
 
 - A sidebar is a shell: its name is the first part of the URL (`/desk/<sidebar>/<doctype>`), and
   each DocType opens in the one sidebar that lists it.

@@ -7,7 +7,7 @@ unclear, do what those apps do.
 
 Before building, creating or customising anything (a DocType, page, hook, report, desk UI,
 build step), find how Frappe does it today. Never from memory. In this order (how:
-`/frappe-source`):
+invoke the `frappe-source` skill):
 
 1. **Frappe's official docs and wiki** (docs.frappe.io, github.com/frappe/frappe/wiki, and the
    docs inside the repo such as `hooks.md`, `ui/README.md`): what the feature is and how it is
@@ -31,7 +31,7 @@ licences (ERPNext and HRMS are GPL-3.0).
 - Check which apps are there: `<bench>/sites/apps.txt`, `bench --site <site> list-apps`. Link to
   or import from an app only if this project requires it; a project's rules say what it may use.
 - An app already on the bench is updated, never fetched again with `get-app`. Getting, updating
-  and pinning apps follow `/bench-apps`.
+  and pinning apps follow the `bench-apps` skill.
 
 ## Reuse Frappe before writing code
 
@@ -44,7 +44,7 @@ licences (ERPNext and HRMS are GPL-3.0).
 | States and approvals | Workflow DocType, `is_submittable`, `docstatus` |
 | Status colours | `get_indicator` / list view settings, from the DocType's states |
 | Dialogs, toasts, charts | `frappe.ui.Dialog`, `frappe.ui.toast`, `frappe.ui.chart` (16.60+; `make_chart` before) |
-| Vue in desk | `/frappe-vue`: classic hosts; on 16.60+ islands (Page type Frappe UI, Vue Component field) |
+| Vue in desk | The `frappe-vue` skill: classic hosts; on 16.60+ islands (Page type Frappe UI, Vue Component field) |
 | Querying | `frappe.qb` or `frappe.get_list`/`get_all`; raw SQL only with a reason |
 | Permissions | Role permissions in the DocType, `has_permission` / `permission_query_conditions` hooks |
 
@@ -74,7 +74,7 @@ For any other global name, find where Frappe validates it and cite that function
 
 - Desk URLs are `/desk/<route>` (not `/app/`).
 - Navigation is **Dock** (`<app>/dock/<app>/<app>.json`) + **Sidebar** + **Workspace**
-  records synced from files (`frappe/model/sync.py`, `APP_ROOTED_DOCTYPES`). See `/app-navigation`.
+  records synced from files (`frappe/model/sync.py`, `APP_ROOTED_DOCTYPES`). See the `app-navigation` skill.
 - Tests use `frappe.tests.IntegrationTestCase` / `UnitTestCase` (`frappe/tests/classes/`).
 - Hooks are listed in `apps/frappe/hooks.md`.
 

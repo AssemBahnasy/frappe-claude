@@ -10,7 +10,7 @@
   literal just before a call.
 - Each language the project ships is `<app>/locale/<lang>.po` (gettext, like Frappe, ERPNext and
   HRMS; the old `translations/<lang>.csv` format is not used); `locale/main.pot` lists every
-  string. Update them with `/translations`. The languages are stated in the project's rules.
+  string. Update them with the `translations` skill. The languages are stated in the project's rules.
 - Names of seeded records are data, so nothing extracts them by default: register an extractor
   in the repo-root `babel_extractors.csv` (`frappe/gettext/translate.py: get_method_map`).
   Records Frappe extracts itself (DocType, Report, Workspace, Sidebar and the others in Frappe's

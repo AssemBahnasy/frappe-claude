@@ -12,9 +12,9 @@ glossary) are in the project's `.claude/`, not here.
 | [engineering/](engineering/README.md) | The target architecture and the data model | See the whole app, built and planned |
 | [tasks/](tasks/README.md) | The work queue (`S0xx`), one problem each, with the readiness gate | Know what to build next, and whether it can start |
 
-Order of work: PRD → TDR (when the test in [tdrs/](tdrs/README.md) applies) → engineering → task (`/plan-task`,
-`/groom-task` if it waited) → code and tests (`/implement-task`), each task only once it passes the readiness gate
-in [tasks/](tasks/README.md).
+Order of work: PRD → TDR (when the test in [tdrs/](tdrs/README.md) applies) → engineering → task (the `plan-task`
+skill, `groom-task` if it waited) → code and tests (the `implement-task` skill), each task only once it passes the
+readiness gate in [tasks/](tasks/README.md).
 
 ## `docs/` during development
 
@@ -23,7 +23,7 @@ This overrides frappe-claude's "docs ship with the change" for `<app>` (owner, <
 1. Until the app is ready for production, decisions are written here only. `../docs/` is frozen and not updated.
    What is built is the code and its tests.
 2. A PRD's or TDR's "Already in place" names the code (`file: function`, the DocType folder), never `docs/`.
-3. At release, `docs/` is written from these specs and the code (`/app-docs`), each page naming the PRDs and TDRs it
-   comes from ("Rules: P005, P012").
+3. At release, `docs/` is written from these specs and the code (the `app-docs` skill), each page naming the PRDs
+   and TDRs it comes from ("Rules: P005, P012").
 4. After release, a change starts with a PRD or TDR, then the code, then the `docs/` lines it touches, in one change.
    A superseded PRD or TDR is searched for in `docs/` and each line that cites it is updated or dropped.

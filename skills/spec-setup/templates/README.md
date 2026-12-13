@@ -2,7 +2,7 @@
 
 Method version: **spec-driven 2026-12-11**
 
-`claude/` is copied into `<bench>/apps/<app>/.claude/` by `/spec-setup`, keeping this layout.
+`claude/` is copied into `<bench>/apps/<app>/.claude/` by the `spec-setup` skill, keeping this layout.
 
 ```
 claude/                       → <app>/.claude/

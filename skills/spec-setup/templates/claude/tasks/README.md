@@ -1,8 +1,8 @@
 # Tasks
 
-The work queue: one problem per task (`S0xx`, a step), planned from confirmed PRDs and TDRs with `/plan-task`,
-reviewed with `/groom-task` when it has waited, built with `/implement-task`. No task is planned before the PRDs and
-TDRs it serves are settled.
+The work queue: one problem per task (`S0xx`, a step), planned from confirmed PRDs and TDRs with the `plan-task`
+skill, reviewed with the `groom-task` skill when it has waited, built with the `implement-task` skill. No task is
+planned before the PRDs and TDRs it serves are settled.
 
 | Task | Name | Status | Depends on | Serves |
 |---|---|---|---|---|
@@ -35,6 +35,6 @@ A task is Ready only when all five hold:
 - A task cites its PRD's acceptance criteria and adds only technical checks; it never copies them.
 - A task never changes a decision: a change goes to the owner, then to the PRD or TDR (edited in place while no Done
   task serves it, else a new one that supersedes it: `rules/spec-driven.md` rule 2).
-- A Ready or In Progress task whose PRD or TDR changes goes back to `/groom-task` before it is built on.
-- Done means built, verified (`/bench-verify`), `../engineering/` updated, and stopped for the owner's review. Nothing is
-  committed unless the owner asks.
+- A Ready or In Progress task whose PRD or TDR changes goes back to the `groom-task` skill before it is built on.
+- Done means built, verified (the `bench-verify` skill), `../engineering/` updated, and stopped for the owner's review.
+  Nothing is committed unless the owner asks.

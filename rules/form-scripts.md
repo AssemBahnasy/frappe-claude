@@ -25,8 +25,8 @@ do.
 
 ## Bundles and Vue
 
-Any Vue in the desk (builder page, widget in a form, Vue in a dialog) follows `/frappe-vue`
-(`~/.claude/skills/frappe-vue/SKILL.md`): read it, and its `pitfalls.md`, before
+Any Vue in the desk (builder page, widget in a form, Vue in a dialog) follows the `frappe-vue`
+skill: invoke it, and read its `pitfalls.md`, before
 writing or reviewing Vue code. In short:
 
 - Bundles live in `<app>/public/js/` and are named `<app>_<feature>.bundle.js` (`assets.json` is
@@ -42,8 +42,8 @@ writing or reviewing Vue code. In short:
   `vuedraggable`, `sortablejs`) before adding one. Charts: `frappe.ui.chart`.
 - After changing bundles: `bench build --app <app>`.
 - On 16.60+ a read-only dashboard page or form summary can be an island instead (Page type
-  Frappe UI, Vue Component field): `/frappe-vue` islands.md. Islands write through
+  Frappe UI, Vue Component field): the `frappe-vue` skill's islands.md. Islands write through
   `frappe.xcall`, never a frappe-ui POST.
 
 A checkbox grid for assigning many items, with reusable bundles ("profiles", like Role and Role
-Profile), follows `/frappe-multiselect-checkbox-editor`.
+Profile), follows the `frappe-multiselect-checkbox-editor` skill.

@@ -31,5 +31,5 @@ bench build --app <app>
 bench --site <site> clear-cache
 ```
 
-Check a changed screen in that language (`/bench-verify`). If a Frappe translation was corrected, list
+Check a changed screen in that language (the `bench-verify` skill). If a Frappe translation was corrected, list
 it in the app's `docs/translations.md`.

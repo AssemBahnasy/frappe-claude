@@ -12,12 +12,12 @@ paths:
 ## Creating and changing
 
 - Create DocTypes the Frappe way: in the desk on `<site>` (developer mode is on), or with the
-  `/new-doctype` recipe, which writes the same files. Never hand-write a DocType's folder without
+  `new-doctype` skill, which writes the same files. Never hand-write a DocType's folder without
   its `__init__.py`, `.py`, `.js` and `test_*.py`.
 - When a JSON file is edited by hand, bump its `modified` (to now, never a future date), or
   `bench migrate` skips it.
 - Run `bench --site <site> migrate` after every DocType change, and read its output.
-- A rename or a change to existing data needs a patch (`/new-patch`), never a manual fix on the
+- A rename or a change to existing data needs a patch (the `new-patch` skill), never a manual fix on the
   site. Renaming a standard DocType needs developer mode: from 16.63.0 moving its files is refused
   outside it (`doctype.py: check_doctype_files_writable`).
 

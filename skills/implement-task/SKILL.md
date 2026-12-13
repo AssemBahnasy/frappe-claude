@@ -17,8 +17,8 @@ as `docs/` frozen during development). The task is `.claude/tasks/S0xx-<name>.md
 2. **Build only what the task says.** Anything unexpected mid-way (a rule the specs do not cover, code that differs
    from the task, a Frappe limit) stops the build: ask ("I found X; carry on this way?", AskUserQuestion) and record
    the answer in the shared question list.
-3. **Frappe's way.** Look up how Frappe does it now (`/frappe-source`), then use the recipe each step needs:
-   `/new-doctype`, `/new-endpoint`, `/new-report`, `/seed-data`, `/new-patch`, `/translations`, `/frappe-vue`.
+3. **Frappe's way.** Look up how Frappe does it now (invoke the `frappe-source` skill), then invoke the skill each step
+   needs: `new-doctype`, `new-endpoint`, `new-report`, `seed-data`, `new-patch`, `translations`, `frappe-vue`.
    frappe-claude's rules apply: layers, translations, permissions on the server, global names.
 4. **Tests ship with the change**, one at least for each acceptance criterion.
 5. **Specs, not docs, during development.** Update `.claude/engineering/` (the package from Planned to Built, the data
@@ -30,12 +30,12 @@ as `docs/` frozen during development). The task is `.claude/tasks/S0xx-<name>.md
 1. **Load** the task, the PRDs and TDRs it serves, `engineering/architecture.md` and the
    files of `engineering/data-model/` for the modules it touches.
 2. **Gate.** Check the readiness gate (rule 1).
-3. **Audit** the code the task touches. If it has drifted from the task, stop and suggest `/groom-task`.
+3. **Audit** the code the task touches. If it has drifted from the task, stop and suggest the `groom-task` skill.
 4. **Mark In Progress** in the task and its index row.
 5. **Build bottom-up**, following How: DocType → controller → feature function → endpoint → form script or page →
    tests → translations.
-6. **Verify** with `/bench-verify`: migrate and build, `ruff` and `pre-commit` on the changed files, the tests on the
-   project's test site, and for UI the browser in light and dark mode and each language the project ships.
+6. **Verify** with the `bench-verify` skill: migrate and build, `ruff` and `pre-commit` on the changed files, the tests
+   on the project's test site, and for UI the browser in light and dark mode and each language the project ships.
 7. **Check each acceptance criterion** with its evidence: the test that proves it, or the browser check. A criterion
    not met keeps the task In Progress.
 8. **Finish:** mark Done in the task and its index row, update `engineering/`, and report what was built, each

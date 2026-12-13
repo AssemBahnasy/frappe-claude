@@ -41,4 +41,4 @@ Read first: `~/.claude/rules/frappe/api.md`.
    from then on, so comparing with `["POST"]` fails on 16.63.0.
 5. **Document** in `docs/api/<concern>.md`: method path, HTTP verb, arguments table, return shape,
    who may call it.
-6. `/bench-verify <app>`, then stop for review.
+6. Invoke the `bench-verify` skill for `<app>`, then stop for review.

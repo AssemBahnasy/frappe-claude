@@ -41,4 +41,5 @@ argument-hint: "<app> <Report Name>"
    label in `__()`.
 5. **Roles** in the report JSON (`roles`), matching who may read the DocTypes.
 6. **Test** `execute()` with a few records in `test_<report>.py`; add it to the app's sidebar
-   (`/app-navigation`); document it in the feature's docs; `/bench-verify`; stop for review.
+   (the `app-navigation` skill); document it in the feature's docs; invoke the `bench-verify` skill; stop for
+   review.

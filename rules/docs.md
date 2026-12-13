@@ -2,7 +2,7 @@
 
 Each app keeps its docs at the repo root in `docs/` (`apps/<app>/docs/`). They are how
 anyone, person or AI agent, learns the app: what it does, how it is built, and why. Start or
-reorganise them with `/app-docs`, whose templates are in
+reorganise them with the `app-docs` skill, whose templates are in
 `~/.claude/skills/app-docs/references/templates.md`.
 
 **An app built spec first** ([spec-driven.md](spec-driven.md)) keeps `docs/` frozen during development: its
@@ -46,7 +46,7 @@ file. The user should never have to ask for this.
 - **Plan the split first.** Before writing, list the concerns and the file for each, and show
   that outline to the user with the docs.
 - **One fact, one file.** Other files link to it instead of repeating it.
-- Templates in `/app-docs` are per concern; when a template's sections grow, each section becomes
+- Templates in the `app-docs` skill are per concern; when a template's sections grow, each section becomes
   its own file in the topic's folder.
 
 ## What a change updates

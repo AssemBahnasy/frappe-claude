@@ -64,7 +64,7 @@ see `doctypes.md`). Settings: `"issingle": 1`.
 
 A **Vue Component** field (16.60+) names an island in `options`. Build the island first: saving
 the DocType throws "Island … is not on this site" otherwise (`doctype.py:
-check_vue_component_options`). See `/frappe-vue` island-fields.md.
+check_vue_component_options`). See the `frappe-vue` skill, island-fields.md.
 
 **Check the `permissions` in the generated JSON.** A script's `doc.insert()` fills every permission
 field with DocPerm's default, so a row written as `{"role": "X", "select": 1}` comes out with read,
@@ -83,9 +83,9 @@ In `<app>/<app>/<module_folder>/doctype/<doctype>/`:
 
 ## 4. Verify, document, stop
 
-- `/bench-verify <app> "<DocType>"` (migrate, tests, open the form in each language).
-- New strings → `/translations <app>`.
-- Document it with `/app-docs <app> doctype "<DocType>"`: its doc in the feature folder, a row in
+- Invoke the `bench-verify` skill for `<app>` and `"<DocType>"` (migrate, tests, open the form in each language).
+- New strings → the `translations` skill for `<app>`.
+- Document it with the `app-docs` skill (`<app> doctype "<DocType>"`): its doc in the feature folder, a row in
   `docs/doctypes/README.md`, and any cross-app link in `docs/architecture/contracts.md`.
-- Add it to the app's sidebar/workspace if users need it (`/app-navigation`).
+- Add it to the app's sidebar/workspace if users need it (the `app-navigation` skill).
 - Stop for review.
