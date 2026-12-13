@@ -1,39 +1,186 @@
 # frappe-claude
 
-Claude Code rules, skills and agents for any development on the Frappe framework, on any bench.
-Nothing here belongs to one project: a project keeps its own facts in its own repo
+> **Claude Code rules, skills and agents for building on the Frappe framework, on any bench.**
+> Type `/` to pick a skill, or just describe the job: Claude picks the matching skill on its own.
+
+```
+ ┌───────────────┬───────────────┬───────────────┬───────────────┐
+ │  15 rules     │  19 skills    │  1 agent      │  1 hook       │
+ │  how to work  │  /recipes     │  reviewer     │  guardrail    │
+ └───────────────┴───────────────┴───────────────┴───────────────┘
+```
+
+Nothing here belongs to one project. A project keeps its own facts in its own repo
 ([rules/index.md](rules/index.md), "What a project states for itself").
 
-## Install on a machine
+---
+
+## ⚡ Install in 30 seconds
 
 ```bash
 git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 ~/frappe-claude/install.sh
 ```
 
-The script links `rules/` to `~/.claude/rules/frappe`, each skill to `~/.claude/skills/<name>`,
-each agent to `~/.claude/agents/` and each hook to `~/.claude/hooks/`, and registers the hooks in
-`~/.claude/settings.json` (once; other settings are kept). Run it again after a pull that adds a
-skill, an agent or a hook.
+`install.sh` links `rules/` to `~/.claude/rules/frappe`, each skill to `~/.claude/skills/<name>`, each agent to
+`~/.claude/agents/` and each hook to `~/.claude/hooks/`, then registers the hooks in `~/.claude/settings.json`
+(once; other settings are kept). It never overwrites a real file: it stops and names it.
 
-## Update
+| Then | Run |
+|---|---|
+| Get the latest | `git -C ~/frappe-claude pull` |
+| A pull added a skill, an agent or a hook | `~/frappe-claude/install.sh` again |
+| You edited a rule or skill through the links | commit and push here, so the other machine gets it |
 
-```bash
-git -C ~/frappe-claude pull
+---
+
+## 🔤 How to read a command
+
+| You see | It means |
+|---|---|
+| `<app>` | required: fill it in (`naqel`) |
+| `[audit]` | optional |
+| `[new \| adopt \| check]` | pick one mode, or none for the default |
+| `PFX-S012` | a spec ID: scope prefix, kind (`P` PRD, `Q` question, `T` TDR, `S` task), number |
+
+---
+
+## 🧭 I want to…
+
+| …do this | Type |
+|---|---|
+| start an app spec first | `/spec-setup <app>` |
+| plan the next piece of work | `/plan-task <app> <feature>` |
+| build a task | `/implement-task <app> PFX-S0xx` |
+| add a DocType | `/new-doctype <app> <DocType Name>` |
+| add an API method | `/new-endpoint <app> <concern> <method>` |
+| add a report | `/new-report <app> <Report Name>` |
+| fix data on every site | `/new-patch <app> <what it fixes>` |
+| ship default records | `/seed-data <app> <what to seed>` |
+| put the app in the desk | `/app-navigation <app>` |
+| check that it works | `/bench-verify <app>` |
+| translate new strings | `/translations <app>` |
+| write the docs | `/app-docs <app>` |
+| know how Frappe does X | `/frappe-source <X>` |
+| commit | `/commit` *(only you can start this one)* |
+
+---
+
+## 🔁 The spec-driven loop
+
+```
+   owner's words
+        │
+        ▼
+ ┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌──────────────┐   ┌───────────────┐
+ │ /spec-setup │──▶│ PRDs + open │──▶│ TDRs, then  │──▶│  /plan-task  │──▶│/implement-task│
+ │  the folders│   │  questions  │   │ engineering │   │  one problem │   │ build, verify │
+ └─────────────┘   └─────────────┘   └─────────────┘   └──────┬───────┘   └───────┬───────┘
+                    Assumed ──▶ Confirmed                     │ waited?           │ push
+                    (only the owner confirms)                 ▼                   ▼
+                                                       ┌─────────────┐     ┌─────────────┐
+                                                       │ /groom-task │     │  CI green = │
+                                                       │ still right?│     │    Done ✔   │
+                                                       └─────────────┘     └─────────────┘
 ```
 
-Edits made through the links land in this repo: commit and push them to reach the other machine.
+---
 
-## Layout
+## 🧰 The skills
 
-| Path | Holds |
+### 📐 Specs: decide before you build
+
+| Command | What it does |
 |---|---|
-| `rules/` | Index and rules, loaded in every session (`paths:` rules on matching files) |
-| `skills/` | Recipes, invoked as `/<name>` |
-| `agents/` | `frappe-reviewer` |
-| `hooks/` | `block-app-shell-edits.py`: refuses `sed -i`, `perl -i`, `awk -i inplace` on files in a bench's `apps/`, so edits go through Read/Edit and the path rules load |
+| `/spec-setup <app> [mode]` | Sets up and maintains an app's `.claude/` specs from the templates. Modes below |
+| `/plan-task <app> <feature or problem> [scope]` | Reads the specs and the code, asks instead of assuming, writes one task file and its index row. Scope narrows it: `server only`, `without UI`. Never writes code |
+| `/groom-task <app> <PFX-S0xx>` | Checks a planned task against today's code, specs and other tasks, lists the drift, rewrites the task. Never writes code |
+| `/implement-task <app> <PFX-S0xx>` | Checks the readiness gate, builds bottom-up, verifies, ticks every acceptance criterion, stops for review. Done once CI is green on the pushed commit |
 
-## Building an app spec first
+**`/spec-setup` modes**
+
+| Mode | For |
+|---|---|
+| *(none)* or `new` | A new app: creates every folder and its rules, empty |
+| `adopt` | An existing app: turns its plans into Assumed PRDs and open questions |
+| `add-module <Module>` | Gives one module its own scope and prefix, and moves its specs there |
+| `restructure` | Moves all of an app's specs into module scopes with prefixed IDs, in one pass |
+| `check` | Compares the app's copy with the method: scopes, prefixed IDs, Done tasks' green CI |
+
+### 🏗️ Build: one recipe per kind of thing
+
+| Command | What it does |
+|---|---|
+| `/new-doctype <app> <DocType Name>` | Master, transaction, child table or single settings: proposed first, then created with Frappe's own exporter, migrated, tested, documented |
+| `/new-endpoint <app> <concern> <method>` | A thin whitelisted method in `<app>/api/`, its logic in the feature, permissions checked on the server, a test and an api doc |
+| `/new-report <app> <Report Name>` | Picks Report Builder, Query Report or Script Report, then filters, permissions, chart and summary |
+| `/new-patch <app> <short description>` | An idempotent patch in the right `patches.txt` section, tested with migrate |
+| `/seed-data <app> <what to seed>` | Roles, default masters, settings and custom fields, from `data/*.json` through `install.py` |
+
+### 🎨 Desk and UI
+
+| Command | What it does |
+|---|---|
+| `/app-navigation <app>` | Apps-screen tile, dock buttons, sidebars and workspaces, as files the app ships |
+| `/frappe-desk-icons` | Animated dual-tone icons in the app's sprite: find, design, draw, check, use, document |
+| `/frappe-vue` | Vue 3 in the desk. Classic hosts (page, form, dialog) or, on 16.60+, an island page or a Vue Component field |
+| `/frappe-multiselect-checkbox-editor` | A checkbox grid of many items on a record, with reusable profiles that expand onto it (like Role and Role Profile) |
+
+### ✅ Verify and ship
+
+| Command | What it does |
+|---|---|
+| `/bench-verify <app> [doctype or test module]` | Lint → migrate and build → tests → the browser → CI after the push → an honest report |
+| `/bench-apps <app or repo url>` | Get, update or pin an app: is it already here, which tag is the release, what an update brings |
+| `/commit [app ...]` | 🔒 **You start it, never Claude.** One commit per app repo, conventional message, pre-commit run |
+
+### 🔎 Find out, then document
+
+| Command | What it does |
+|---|---|
+| `/frappe-source <mechanism>` | How Frappe does it now: official docs, the bench's Frappe (version checked), then official apps |
+| `/app-docs <app> [mode]` | The app's `docs/`: short files, one concern each, checked against the code. Modes below |
+| `/translations <app>` | Regenerates `main.pot`, syncs `locale/<lang>.po`, translates with the project's terms, compiles |
+
+**`/app-docs` modes**
+
+| Mode | For |
+|---|---|
+| `init` | An app with no docs: the whole layout from the templates |
+| `doctype <DocType>` | The docs one DocType's change needs |
+| `feature <name>` | A feature folder: an index and one file per concern |
+| `audit` | Are the docs still true to the code? |
+
+---
+
+## 🛡️ Guardrails that run on their own
+
+| | Name | What it does |
+|---|---|---|
+| 🤖 Agent | `frappe-reviewer` | Reviews uncommitted changes against every rule (Frappe way, app boundaries, DocType design, permissions, translations, tests, docs) before you are asked to review. Read only |
+| 🚧 Hook | `block-app-shell-edits.py` | Refuses `sed -i`, `perl -i` and `awk -i inplace` on files in a bench's `apps/`, so edits go through Read and Edit and the path rules load |
+
+---
+
+## 📏 The rules
+
+Loaded in every session, or when a matching file is opened. The index is [rules/index.md](rules/index.md).
+
+| Always | When a file matches |
+|---|---|
+| [workflow](rules/workflow.md) · how work is done, when to ask | [python](rules/python.md) · `*.py` |
+| [frappe-way](rules/frappe-way.md) · look it up, reuse Frappe, global names | [form-scripts](rules/form-scripts.md) · `*.js`, `*.vue` |
+| [architecture](rules/architecture.md) · layers and DRY | [doctypes](rules/doctypes.md) · `doctype/`, `report/`, `workspace/`, `sidebar/`, `dock/` |
+| [translations](rules/translations.md) · `_()`, `__()`, `.po`, right to left | [doctype-layout](rules/doctype-layout.md) · `doctype/` |
+| [ui](rules/ui.md) · mockups first, light and dark | [api](rules/api.md) · `api/`, `hooks.py` |
+| [testing](rules/testing.md) · tests, lint, CI is the judge | |
+| [docs](rules/docs.md) · `docs/`, one concern per file | |
+| [spec-driven](rules/spec-driven.md) · PRDs, TDRs, tasks, readiness gate | |
+| [git](rules/git.md) · one repo per app, conventional commits | |
+
+---
+
+## 📂 Building an app spec first
 
 Every decision is written and confirmed before any code: what the business wants, then how it is built, then one
 small task at a time. The method is [rules/spec-driven.md](rules/spec-driven.md); the templates are in
@@ -48,41 +195,29 @@ small task at a time. The method is [rules/spec-driven.md](rules/spec-driven.md)
 | `tasks/` | The work queue (`FLT-S001`), one problem each, with a readiness gate | `/plan-task`, then `/implement-task` |
 
 Every ID carries its scope's three-letter prefix (`FLT` above), written whole everywhere, code and commits included.
+A module whose specs grow gets the same four folders in `.claude/<module_folder>/` with its own prefix
+(`/spec-setup <app> add-module <Module>`); what spans modules stays with the app.
 
-### Specs per module
-
-The folders above are the app's own scope. A module whose specs grow gets a scope of its own: the same four folders
-in `.claude/<module_folder>/`, with its own prefix. `/spec-setup <app> add-module <Module>` creates it and, on your
-yes, moves the specs that decide that module into it, their IDs unchanged. What spans modules stays with the app.
-
-`/spec-setup <app> restructure` does it for the whole app in one pass, for specs never split by module, split by hand
-into other folders, or numbered without prefixes: one table of scopes, prefixes and where each spec goes for your
-yes, then the moves (`git mv`), the prefixes (numbers unchanged) and the citations rewritten in the specs and the
-code.
-
-### A new app
+### A new app, step by step
 
 ```bash
 cd <bench> && bench new-app <app>
 ```
 
-1. `/spec-setup <app>`: creates `.claude/` with every folder and its rules, empty.
+1. `/spec-setup <app>` creates `.claude/` with every folder and its rules, empty.
 2. Describe the business in your own words. Claude writes Assumed PRDs and lists each assumption as an open question.
 3. Answer the questions one by one; each answer confirms a PRD or makes a new one. Confirm each PRD's acceptance
    criteria.
 4. TDRs, only for what passes the test in `tdrs/README.md`.
 5. `engineering/`: the architecture map, then the ERD once the PRDs and TDRs are settled.
 6. `/plan-task <app> <feature>`: one task, asked rather than assumed. `/groom-task <app> FLT-S00x` if it waited.
-7. `/implement-task <app> FLT-S00x`: only when the task passes the readiness gate; builds bottom-up, verifies with
-   `/bench-verify`, checks each acceptance criterion, then stops for review. Nothing is committed unless asked. The
-   task is Done once its pushed commit passes CI.
-8. At release, `/app-docs` writes `docs/` from the specs and the code. Until then `docs/` stays frozen.
+7. `/implement-task <app> FLT-S00x`: only when the task passes the readiness gate. Nothing is committed unless asked;
+   the task is Done once its pushed commit passes CI.
+8. At release, `/app-docs <app>` writes `docs/` from the specs and the code. Until then `docs/` stays frozen.
 
 ### An existing app
 
-`/spec-setup <app> adopt` turns the app's existing plans and decisions into Assumed PRDs and open questions, and
-removes nothing until the owner confirms. `/spec-setup <app> check` compares an app's copy of the rules with the
-current templates and offers the updates, including the one-time prefix for specs numbered before prefixes (`P028`
-becomes `FLT-P028`, its number unchanged).
-
-On the other machine, after `git pull`, run `install.sh` again so the new skills are linked.
+`/spec-setup <app> adopt` turns the app's plans and decisions into Assumed PRDs and open questions, and removes
+nothing until the owner confirms. `/spec-setup <app> check` shows where the app's copy differs from the current
+method and offers the updates, including the one-time prefix for specs numbered before prefixes (`P028` becomes
+`FLT-P028`, its number unchanged).
