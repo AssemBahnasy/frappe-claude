@@ -6,8 +6,8 @@ argument-hint: "<app> <PFX-S0xx>"
 
 # Implement a task
 
-The app's rules are in `<bench>/apps/<app>/.claude/README.md` (read it first: it may override frappe-claude's, such
-as `docs/` frozen during development). The task is `tasks/<PFX>-S0xx-<name>.md` in the folder its prefix names
+The app's rules are in `<bench>/apps/<app>/.claude/README.md` (read it first: it may override
+frappe-claude's). The task is `tasks/<PFX>-S0xx-<name>.md` in the folder its prefix names
 in the scopes table (`.claude/`, or `.claude/<module_folder>/`); the readiness gate is in that `tasks/README.md`.
 Commits and code comments cite the task by its full ID.
 
@@ -23,8 +23,8 @@ Commits and code comments cite the task by its full ID.
    needs: `new-doctype`, `new-endpoint`, `new-report`, `seed-data`, `new-patch`, `translations`, `frappe-vue`.
    frappe-claude's rules apply: layers, translations, permissions on the server, global names.
 4. **Tests ship with the change**, one at least for each acceptance criterion.
-5. **Specs, not docs, during development.** Update `.claude/engineering/` (the package from Planned to Built, the data
-   model); update `docs/` only if the app's README says it is no longer frozen.
+5. **Specs, never docs.** Update `.claude/engineering/` (the package from Planned to Built, the data model). `docs/` is
+   not part of a task: only the owner has it written, with `/app-docs`.
 6. **No commit** unless the owner asks. Stop for review when Done.
 
 ## Steps

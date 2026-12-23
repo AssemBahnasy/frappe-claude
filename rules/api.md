@@ -33,7 +33,7 @@ paths:
   say why in a one-line comment.
 - A `permission_query_conditions` hook may return a query-builder condition instead of an SQL string from 16.55.0
   (`database/query.py: get_permission_query_conditions`). Prefer it: values are escaped for you.
-- Return plain dicts and lists; document them in `docs/api/<concern>.md`.
+- Return plain dicts and lists; the docstring says what they hold.
 
 ## hooks.py
 

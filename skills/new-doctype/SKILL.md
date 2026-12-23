@@ -1,6 +1,6 @@
 ---
 name: new-doctype
-description: Recipe for adding a new DocType (master, transaction, child table or single settings) to a Frappe app, the Frappe v16 way - propose, create with Frappe's own exporter so the JSON, controller, form script and test are generated, then migrate, test and document. Use when the user asks for a new DocType, master, child table, settings page or record type.
+description: Recipe for adding a new DocType (master, transaction, child table or single settings) to a Frappe app, the Frappe v16 way - propose, create with Frappe's own exporter so the JSON, controller, form script and test are generated, then migrate and test. Use when the user asks for a new DocType, master, child table, settings page or record type.
 argument-hint: "<app> <DocType Name>"
 ---
 
@@ -81,11 +81,10 @@ In `<app>/<app>/<module_folder>/doctype/<doctype>/`:
 - `test_<doctype>.py`: tests for the behaviour you added.
 - `<doctype>_list.js` if the list needs indicators.
 
-## 4. Verify, document, stop
+## 4. Verify, stop
 
 - Invoke the `bench-verify` skill for `<app>` and `"<DocType>"` (migrate, tests, open the form in each language).
 - New strings → the `translations` skill for `<app>`.
-- Document it with the `app-docs` skill (`<app> doctype "<DocType>"`): its doc in the feature folder, a row in
-  `docs/doctypes/README.md`, and any cross-app link in `docs/architecture/contracts.md`.
+- Name any cross-app link it adds in the report.
 - Add it to the app's sidebar/workspace if users need it (the `app-navigation` skill).
 - Stop for review.

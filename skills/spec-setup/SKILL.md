@@ -34,8 +34,7 @@ to anyone without frappe-claude.
 2. Propose the app's prefix (rule 3) and get the owner's yes.
 3. Copy `templates/claude/` into `.claude/`, filling the placeholders. The scopes table lists every module of
    `<app>/modules.txt`, each in the app's scope.
-4. Add one line to `docs/README.md`, if the app has one: frozen during development, specs in `../.claude/`.
-5. Report the tree created, then ask the owner to describe the business in their own words: the first PRDs are
+4. Report the tree created, then ask the owner to describe the business in their own words: the first PRDs are
    written from that, every one Assumed, every assumption an open question.
 
 ## adopt: an existing app

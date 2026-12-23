@@ -1,8 +1,8 @@
 # PRDs
 
 The business decisions behind `<scope>`: what it must do and why. **One file, one decision.** How each is built:
-[../tdrs/](../tdrs/README.md); what is built is the code itself (`docs/` is frozen until release:
-[../README.md](../README.md)).
+[../tdrs/](../tdrs/README.md); what is built is the code itself, not
+`docs/` ([../README.md](../README.md)).
 
 | PRD | Decision | Status |
 |---|---|---|

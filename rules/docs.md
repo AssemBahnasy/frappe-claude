@@ -1,13 +1,21 @@
 # Docs
 
 Each app keeps its docs at the repo root in `docs/` (`apps/<app>/docs/`). They are how
-anyone, person or AI agent, learns the app: what it does, how it is built, and why. Start or
-reorganise them with the `app-docs` skill, whose templates are in
-`~/.claude/skills/app-docs/references/templates.md`.
+anyone, person or AI agent, learns the app: what it does, how it is built, and why.
 
-**An app built spec first** ([spec-driven.md](spec-driven.md)) keeps `docs/` frozen during development: its
-decisions live in its `.claude/` specs. `docs/` is written from the specs and the code at release, and follows
-this page from then on.
+**Only the user has them written**, with `/app-docs <app>`, when they want: usually once the app is complete, then
+`/app-docs <app> update` after it has changed. This holds for every app, spec first or not:
+
+- No task, skill or agent creates or edits `docs/` as part of other work, and no change waits for its docs.
+- When the user asks for docs in other words, tell them the command. An edit they ask for directly ("fix this line in
+  `docs/setup`") is simply made.
+- A finished change that makes existing docs untrue gets one line in the report: "`docs/` is now behind;
+  `/app-docs <app> update` when you want".
+- Until docs are written, facts live in the code, its tests, the commit messages and, for an app built spec first, its
+  specs. Docs can be behind the code: check the code before relying on them.
+
+**An app built spec first** ([spec-driven.md](spec-driven.md)) has its docs written from its specs and its code. The
+rest of this page is what `/app-docs` follows.
 
 ## Layout
 
@@ -33,7 +41,7 @@ in each app's `docs/`.
 
 ## Separation of concerns applies to docs (always, without being asked)
 
-Any request to document something produces **short files, one concern each**, never one long
+Docs are **short files, one concern each**, never one long
 file. The user should never have to ask for this.
 
 - **A topic is a folder.** Documenting "weighbridge tickets" means `docs/weighbridge-tickets/`
@@ -49,9 +57,11 @@ file. The user should never have to ask for this.
 - Templates in the `app-docs` skill are per concern; when a template's sections grow, each section becomes
   its own file in the topic's folder.
 
-## What a change updates
+## Which docs a change touches
 
-| Change | Docs to update |
+What `/app-docs <app> update` goes through; not a list of things to do with each change.
+
+| Change | Docs it touches |
 |---|---|
 | New or changed DocType | its doc in the feature folder (template "DocType"), `doctypes/README.md` |
 | New business rule | the "Rules" table of the DocType or feature doc, with the function that enforces it |

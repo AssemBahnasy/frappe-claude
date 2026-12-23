@@ -2,7 +2,7 @@
 
 - **Mockups first.** Every UI decision (a new screen, widget, layout or restyle) is shown as a
   mockup and approved before any implementation code is written. Approved boards are referred to
-  by number in the feature docs.
+  by number in the task, or in the commit message.
 - Prefer the standard desk: a well-designed DocType form, list view, report and workspace come
   before a custom page. A custom page or Vue app needs a reason, and then follows the `frappe-vue` skill
   (classic page, form or dialog host; on 16.60+ an island page or a Vue Component field).

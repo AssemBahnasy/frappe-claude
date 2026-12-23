@@ -72,7 +72,7 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
    every layer (`custom_sidebar.py: reset_to_standard`).
 3. `cd <bench> && bench --site <site> migrate && bench build --app <app>`, hard-refresh
    the desk, check in each language the project ships.
-4. Document it in the app's `docs/navigation/README.md` (dock table, sidebars, files).
+4. Report the dock buttons, sidebars and files changed.
 
 ## Consistency across a suite
 

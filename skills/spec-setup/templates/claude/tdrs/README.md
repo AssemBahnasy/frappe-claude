@@ -34,5 +34,5 @@ Next free number: <PFX>-T001.
   (`rules/spec-driven.md` rule 2).
 - Why rests on evidence, with sources and versions (the `frappe-source` skill), or a test run on the bench.
 - A TDR is built only when it is Confirmed and the PRDs it serves have confirmed acceptance criteria.
-- After it is built, `docs/` says what the code does; the TDR keeps why and is not edited to follow the code.
+- After it is built, the code says what it does; the TDR keeps why and is not edited to follow the code.
 - No server addresses, passwords or tokens in any TDR.

@@ -22,7 +22,8 @@ invoke the `frappe-source` skill):
    `pyproject.toml` (`[tool.bench.frappe-dependencies]`): an app built for an older Frappe shows
    an older way.
 
-Say which sources you checked and at which versions, and cite them in the docs you write.
+Say which sources you checked and at which versions, and cite them in the proposal or the report (and in the
+spec, for an app built spec first).
 Official apps are read for patterns only: never import from or edit them, and respect their
 licences (ERPNext and HRMS are GPL-3.0).
 

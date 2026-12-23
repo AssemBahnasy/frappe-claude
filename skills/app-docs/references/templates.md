@@ -32,6 +32,8 @@ Requires Frappe <version> <and any required app>.
 |---|---|
 | Any change | `~/.claude/rules/frappe/index.md`, then [architecture/](architecture/separation-of-concerns.md) |
 | <A new ...> | <doc> |
+
+Docs describe the app at commit `<full sha>` (<date>).
 ````
 
 ## architecture/separation-of-concerns.md

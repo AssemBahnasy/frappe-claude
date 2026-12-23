@@ -52,16 +52,16 @@ How to apply:
    for live display) lives in `public/js/utils/` and names the Python function it mirrors.
 4. **Data over code.** A rule that varies by case is a setting, a master or a child table, not
    an `if` per case.
-5. **Document the home.** A new shared file gets a row in the app's
-   `docs/architecture/code-organization.md`.
+5. **Say what the home holds.** A new shared file opens with a one-line docstring or comment naming its job, so the
+   next search finds it.
 
 ## Between apps
 
 Each app owns its DocTypes; the ownership table is in the project's own rules.
 
 - **Contracts, not reach-ins.** An app uses another's data only through Link fields and the
-  owning app's documented functions. Each contract is a row in the dependent app's
-  `docs/architecture/contracts.md`.
+  owning app's public functions, those its docstrings (or docs) offer to other apps. A new contract is named in the
+  proposal and the report.
 - **Read upstream, write only your own.** A downstream app reads upstream records and never
   writes them directly. When it must change one (an operation updating a container's status),
   it calls the owning app's function or creates the owning app's document.

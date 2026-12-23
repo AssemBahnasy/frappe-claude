@@ -61,7 +61,8 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 | put the app in the desk | `/app-navigation <app>` |
 | check that it works | `/bench-verify <app>` |
 | translate new strings | `/translations <app>` |
-| write the docs | `/app-docs <app>` |
+| write the docs, once the app is built | `/app-docs <app>` *(only you can start this one)* |
+| bring the docs up to date after changes | `/app-docs <app> update` *(only you)* |
 | know how Frappe does X | `/frappe-source <X>` |
 | bring these rules up to a new Frappe release | `/frappe-release-check` |
 | commit | `/commit` *(only you can start this one)* |
@@ -113,8 +114,8 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 
 | Command | What it does |
 |---|---|
-| `/new-doctype <app> <DocType Name>` | Master, transaction, child table or single settings: proposed first, then created with Frappe's own exporter, migrated, tested, documented |
-| `/new-endpoint <app> <concern> <method>` | A thin whitelisted method in `<app>/api/`, its logic in the feature, permissions checked on the server, a test and an api doc |
+| `/new-doctype <app> <DocType Name>` | Master, transaction, child table or single settings: proposed first, then created with Frappe's own exporter, migrated, tested |
+| `/new-endpoint <app> <concern> <method>` | A thin whitelisted method in `<app>/api/`, its logic in the feature, permissions checked on the server, and a test |
 | `/new-report <app> <Report Name>` | Picks Report Builder, Query Report or Script Report, then filters, permissions, chart and summary |
 | `/new-patch <app> <short description>` | An idempotent patch in the right `patches.txt` section, tested with migrate |
 | `/seed-data <app> <what to seed>` | Roles, default masters, settings and custom fields, from `data/*.json` through `install.py` |
@@ -142,17 +143,19 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 |---|---|
 | `/frappe-source <mechanism>` | How Frappe does it now: official docs, the bench's Frappe (version checked) and its guides for agents, then official apps. Also when to use Studio or Flow |
 | `/frappe-release-check [version]` | What Frappe released since these rules were last checked, confirmed in its source, then proposed as edits. Changes nothing before you approve |
-| `/app-docs <app> [mode]` | The app's `docs/`: short files, one concern each, checked against the code. Modes below |
+| `/app-docs <app> [mode]` | 🔒 **You start it, never Claude.** The app's `docs/`: short files, one concern each, checked against the code. The plan is shown before anything is written. Modes below |
 | `/translations <app>` | Regenerates `main.pot`, syncs `locale/<lang>.po`, translates with the project's terms, compiles |
 
 **`/app-docs` modes**
 
 | Mode | For |
 |---|---|
-| `init` | An app with no docs: the whole layout from the templates |
-| `doctype <DocType>` | The docs one DocType's change needs |
+| *(none)* | `init` when the app has no docs, `update` when it has |
+| `init` | The whole app, from its code and specs |
+| `update` | Only what changed in the app since the docs were written; edits made by hand are kept |
+| `doctype <DocType>` | One DocType's docs |
 | `feature <name>` | A feature folder: an index and one file per concern |
-| `audit` | Are the docs still true to the code? |
+| `audit` | Are the docs still true to the code? Reports only |
 
 ---
 
@@ -160,7 +163,7 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 
 | | Name | What it does |
 |---|---|---|
-| 🤖 Agent | `frappe-reviewer` | Reviews uncommitted changes against every rule (Frappe way, app boundaries, DocType design, permissions, translations, tests, docs) before you are asked to review. Read only |
+| 🤖 Agent | `frappe-reviewer` | Reviews uncommitted changes against every rule (Frappe way, app boundaries, DocType design, permissions, translations, tests) before you are asked to review. Read only |
 | 🚧 Hook | `block-app-shell-edits.py` | Refuses `sed -i`, `perl -i` and `awk -i inplace` on files in a bench's `apps/`, so edits go through Read and Edit and the path rules load |
 
 ---
@@ -177,7 +180,7 @@ Loaded in every session, or when a matching file is opened. The index is [rules/
 | [translations](rules/translations.md) · `_()`, `__()`, `.po`, right to left | [doctype-layout](rules/doctype-layout.md) · `doctype/` |
 | [ui](rules/ui.md) · mockups first, light and dark | [api](rules/api.md) · `api/`, `hooks.py` |
 | [testing](rules/testing.md) · tests, lint, CI is the judge | |
-| [docs](rules/docs.md) · `docs/`, one concern per file | |
+| [docs](rules/docs.md) · `docs/`, only when you ask, one concern per file | |
 | [spec-driven](rules/spec-driven.md) · PRDs, TDRs, tasks, readiness gate | |
 | [git](rules/git.md) · one repo per app, conventional commits | |
 
@@ -216,7 +219,8 @@ cd <bench> && bench new-app <app>
 6. `/plan-task <app> <feature>`: one task, asked rather than assumed. `/groom-task <app> FLT-S00x` if it waited.
 7. `/implement-task <app> FLT-S00x`: only when the task passes the readiness gate. Nothing is committed unless asked;
    the task is Done once its pushed commit passes CI.
-8. At release, `/app-docs <app>` writes `docs/` from the specs and the code. Until then `docs/` stays frozen.
+8. When you want docs, usually once the app is complete, `/app-docs <app>` writes `docs/` from the specs and the code;
+   `/app-docs <app> update` after later changes. No task writes them.
 
 ### An existing app
 

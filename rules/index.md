@@ -40,12 +40,12 @@ from these rules, the project wins.** If a project has none, ask for what the ta
   features (the business rules) → records (controllers, this record only); integrations alone
   talk to outside services. Shared code lives once in its home; second use moves it there. An
   app reads upstream records and writes only its own.
-- **Docs ship with the change**, in the app's `docs/`, each rule naming the function that
-  enforces it. A topic is a folder with an index `README.md` and one short file (under ~60 lines)
-  per concern, never one long file.
+- **Docs are written only when the user runs `/app-docs`**, never as part of a task: usually once the
+  app is complete, then `/app-docs <app> update` after changes. A topic is a folder with an index
+  `README.md` and one short file (under ~60 lines) per concern, never one long file.
 - **Permissions come from Frappe**, checked on the server.
 - **Strings are translated** (`_()`, `__()`, `locale/<lang>.po`).
-- **One step at a time.** Build, verify, document, then stop for review. Tests and docs ship
+- **One step at a time.** Build, verify, then stop for review. Tests ship
   with the change. Commit only when asked.
 
 ## Rules (this folder)
@@ -58,7 +58,7 @@ from these rules, the project wins.** If a project has none, ask for what the ta
 | [translations.md](translations.md) | `_()`/`__()`, `.po` files, right to left | always |
 | [ui.md](ui.md) | Mockups first, desk components, dark mode, RTL | always |
 | [testing.md](testing.md) | Tests, running them, lint, CI | always |
-| [docs.md](docs.md) | Each app's `docs/` layout, what each change updates, style | always |
+| [docs.md](docs.md) | Who has `docs/` written and when, its layout, which docs a change touches, style | always |
 | [spec-driven.md](spec-driven.md) | Apps built spec first: PRDs, TDRs, engineering, tasks, the readiness gate | always |
 | [git.md](git.md) | Per-app repos, conventional commits | always |
 | [python.md](python.md) | Python style and code layout | `*.py` |
@@ -70,12 +70,12 @@ from these rules, the project wins.** If a project has none, ask for what the ta
 ## Recipes and agents
 
 Skills are invoked by the agent itself, by name with the Skill tool, whenever its task matches one;
-the rules name them "the `<name>` skill". `/<name>` is how the user starts one. `commit` is the
-exception: only the user starts it, with `/commit`.
+the rules name them "the `<name>` skill". `/<name>` is how the user starts one. `commit` and `app-docs`
+are the exceptions: only the user starts them, with `/commit` and `/app-docs`.
 
 Skills: `bench-verify`, `new-doctype`, `new-endpoint`, `new-report`, `new-patch`, `seed-data`,
 `translations`, `app-navigation`, `frappe-vue`, `frappe-multiselect-checkbox-editor`,
-`frappe-desk-icons`, `app-docs`, `frappe-source`, `bench-apps` (get, update or pin an app on a
+`frappe-desk-icons`, `app-docs` (user only), `frappe-source`, `bench-apps` (get, update or pin an app on a
 bench), `frappe-release-check` (these rules against Frappe's new releases), `commit` (user only).
 For an app built spec first (its `.claude/README.md` lists `prds/`, `tdrs/`, `tasks/`): `spec-setup` (start, adopt,
 add a module's scope, restructure into module scopes, or check), then `plan-task`, `groom-task`, `implement-task`.

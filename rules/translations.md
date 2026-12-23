@@ -26,7 +26,7 @@
   allowed.
 - For a string Frappe already translates, use Frappe's wording so a word reads the same across
   the desk. Translations merge in install order, so the app's entry wins: correct a plainly wrong
-  Frappe translation in the app and list it in `docs/translations.md`.
+  Frappe translation in the app and name it in the report.
 - Keep one term per concept across a project's apps; the agreed terms are in the project's
   glossary when it has one. Agree a new domain term with the user and add it there.
 - A value that differs by language is a child table with a `Language` link (Frappe's Language,

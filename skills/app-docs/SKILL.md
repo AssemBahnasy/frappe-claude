@@ -1,12 +1,16 @@
 ---
 name: app-docs
-description: Start, extend or audit a Frappe app's docs/ folder - the index, architecture (separation of concerns, code organization, data flow), DocType and feature docs, api, setup, navigation and tests - from the templates, checked against the code. Use when an app has no docs yet, when a change needs its docs written, or when the user asks to document, write docs, explain the architecture, or check the docs are current.
-argument-hint: "<app> [init | doctype <DocType> | feature <name> | audit]"
+description: Write a Frappe app's docs/ folder once the app is built, or bring existing docs up to date with what changed in the app since they were written - index, architecture, DocTypes, features, api, setup, navigation and tests, checked against the code. Only the user starts it, with /app-docs.
+argument-hint: "<app> [init | update | doctype <DocType> | feature <name> | audit]"
+disable-model-invocation: true
 ---
 
 # App docs
 
-Read first: `~/.claude/rules/frappe/docs.md` (layout, what a change updates) and
+**Only the user starts this**, when they want: usually once the app is complete, then again after it has changed. No
+task, skill or agent writes `docs/` on its own (`rules/docs.md`).
+
+Read first: `~/.claude/rules/frappe/docs.md` (layout, which docs a change touches) and
 `architecture.md` (what separation-of-concerns docs must say). Templates:
 [references/templates.md](references/templates.md).
 
@@ -14,9 +18,33 @@ Read first: `~/.claude/rules/frappe/docs.md` (layout, what a change updates) and
 is a folder with an index `README.md` and one short file per concern, under about 60 lines each.
 Do this by default; the user should never need to ask.
 
-## Plan before writing
+## Pick the mode
 
-For any topic, first list its concerns and the file for each, for example:
+| Called with | Do |
+|---|---|
+| nothing, and the app has no `docs/README.md` | `init` |
+| nothing, and it has one | `update` |
+| `doctype <DocType>`, `feature <name>` | Only that topic, new or existing; the marker below stays as it is |
+| `audit` | Report only, change nothing |
+
+For an app built spec first, read its specs too (`.claude/`): a decision comes from a Confirmed PRD or TDR, what is
+built from the code, and each page names the ones it comes from ("Rules: `<PFX>-P005`"). Where a spec and the code
+differ, ask; never document a planned thing as built.
+
+## The marker
+
+`docs/README.md` ends with the commit the docs describe:
+
+```
+Docs describe the app at commit `<full sha>` (<date>).
+```
+
+`init` and `update` write it, and `update` starts from it. Docs describe committed code: when the app has uncommitted
+changes outside `docs/`, name them and ask whether to go on without them or wait for the commit.
+
+## Plan, then wait for the user's yes
+
+Nothing is written before the plan is approved. List each topic, its concerns and the file for each:
 
 ```
 docs/collection-trips/
@@ -28,29 +56,61 @@ docs/collection-trips/
 └── permissions.md   who can read, create, submit
 ```
 
-Include this outline in the reply, so the user sees the split.
+For an `update`, the plan is a table: what changed in the app | the doc | new, edit, move or remove. Name what will
+not be documented, and why.
 
-## init: an app with no docs
+## init: the whole app
 
 1. Read the app: `hooks.py`, `modules.txt`, every DocType JSON (`find <app> -name '*.json' -path
-   '*doctype*'`), `api/`, `utils/`, `public/js/`.
-2. Create, from the templates: `docs/README.md`, `architecture/separation-of-concerns.md`,
-   `architecture/contracts.md`, `architecture/code-organization.md`, `architecture/data-flow.md`, `doctypes/README.md`,
-   `setup/README.md`, `tests/README.md`. Leave out folders the app has nothing for yet.
-3. For a freshly scaffolded app, write only what is true now: the app's purpose (its
-   `hooks.py` description), what it owns per the project's rules, and empty tables with their
-   headers. No invented DocTypes.
+   '*doctype*'`), the controllers, feature packages, `api/`, `utils/`, `public/js/`, reports, the desk files, the
+   patches, the tests.
+2. Plan the tree of `rules/docs.md`: the architecture files, `doctypes/README.md`, a folder per feature, `api/`,
+   `setup/`, `navigation/`, `tests/`, and `translations.md` when the app corrects a Frappe translation. Leave out
+   what the app has nothing for.
+3. Write each file from its template, only what is true in the code now; every rule names the function that enforces
+   it (`validate_containers`, `utils/trips.close`).
+4. An app with its own icon sprite gets a sheet of it in `docs/navigation/`:
+   `python3 ~/.claude/skills/frappe-desk-icons/scripts/preview.py <sprite> <bench>/apps/<app>/docs/navigation/icons.png`
+   (again in an `update` that changed the sprite).
+5. Run the `audit` checks, fix what they find, write the marker.
 
-## doctype / feature: docs for a change
+An app documented while still unfinished: say in `docs/README.md` what is not built yet.
 
-1. Find which rows of "What a change updates" (`rules/docs.md`) the change touches.
-2. Write or update each doc from its template; every rule names the function that enforces it
-   (`validate_containers`, `utils/trips.close`).
-3. Add new files to their folder's `README.md` and to `docs/README.md`.
+## update: the app changed since its docs
+
+1. **Find the base**: the marker's commit, when `git merge-base --is-ancestor <sha> HEAD` succeeds. No marker, or a
+   commit no longer in the history (a squash or rebase): there is no safe base, so run every `audit` check on the
+   whole app, plan from its findings, and say so.
+2. **List what changed**, from the app's folder:
+
+   ```bash
+   git log --oneline <base>..HEAD -- . ':!docs'
+   git diff --name-status -M <base>..HEAD -- . ':!docs'
+   ```
+
+   Read the diffs, not only the names; commit messages often give the reason. For specs, look for PRDs and TDRs newly
+   Confirmed, or Superseded: search `docs/` for each superseded ID.
+3. **Map each change to its docs** with the table "Which docs a change touches" (`rules/docs.md`). Then search
+   `docs/` for every renamed or removed DocType, field, function, endpoint, role and setting: a page elsewhere may
+   name it.
+4. **Keep what people wrote.** `git log <base>..HEAD -- docs` shows edits made by hand since (its oldest commit is
+   usually the last `/app-docs` run being saved). Change only the lines
+   the app's change made untrue and add what is new; keep the page's structure and wording. Where a hand-written line
+   contradicts the code, ask. Remove a page only when what it describes is gone, and only as the plan said.
+5. **Plan and wait**, then write. A change nobody using or maintaining the app would notice (formatting, a refactor
+   with the same names) needs no doc.
+6. Run the `audit` checks on the whole of `docs/`, then move the marker to the commit documented.
+
+Nothing to document: say so, and only offer to move the marker.
+
+## doctype / feature: one topic
+
+Find its rows in "Which docs a change touches", write or update each doc from its template, and add new files to their
+folder's `README.md` and to `docs/README.md`. The marker stays: the rest of the docs were not checked.
 
 ## audit: are the docs current?
 
-For the app (or the files a change touched), check and report:
+Reads and reports, changes nothing. Check:
 
 - no file is longer than about 80 lines, and no `README.md` holds content beyond its index;
   split any that are:
@@ -74,5 +134,11 @@ For the app (or the files a change touched), check and report:
     [ -e "$(dirname "$f")/$t" ] || echo "$f:$l broken -> $t"; done
   ```
 
-Fix what is wrong, or list it for the user if fixing needs a decision. Docs ship uncommitted with
-the change they describe.
+- the marker is there, and what has changed since it (`update`, steps 1 and 2).
+
+List what is wrong, most misleading first, and suggest `/app-docs <app> update`.
+
+## After writing
+
+Report the files written, changed and removed, and the audit's result. Leave them uncommitted: the user reviews, then
+commits them on their own (`docs: ...`), apart from code.

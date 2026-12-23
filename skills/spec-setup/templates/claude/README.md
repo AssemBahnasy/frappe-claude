@@ -34,14 +34,12 @@ the start of one of `<app>`'s naming series.
 A spec belongs to one scope, the module whose DocTypes and rules it decides; others link to it. A task belongs to one
 scope: work across modules is one task per scope, the later depending on the earlier.
 
-## `docs/` during development
+## `docs/`
 
-This overrides frappe-claude's "docs ship with the change" for `<app>` (owner, <date>):
-
-1. Until the app is ready for production, decisions are written here only. `../docs/` is frozen and not updated.
-   What is built is the code and its tests.
-2. A PRD's or TDR's "Already in place" names the code (`file: function`, the DocType folder), never `docs/`.
-3. At release, `docs/` is written from these specs and the code (the `app-docs` skill), each page naming the PRDs
-   and TDRs it comes from ("Rules: <PFX>-P005, <PFX>-P012").
-4. After release, a change starts with a PRD or TDR, then the code, then the `docs/` lines it touches, in one change.
-   A superseded PRD or TDR is searched for in `docs/` and each line that cites it is updated or dropped.
+1. Decisions are written here, and what is built is the code and its tests, before and after release. No task writes
+   `../docs/` or waits for it.
+2. Only the owner has `../docs/` written, with `/app-docs <app>`, when they want: from these specs and the code, each
+   page naming the PRDs and TDRs it comes from ("Rules: <PFX>-P005, <PFX>-P012"). `/app-docs <app> update` brings it up
+   to date after changes, lines citing a superseded PRD or TDR included.
+3. A PRD's or TDR's "Already in place" names the code (`file: function`, the DocType folder), never `docs/`.
+4. After release, a change starts with a PRD or TDR, then the code.

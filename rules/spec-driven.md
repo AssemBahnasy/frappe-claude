@@ -76,9 +76,9 @@ Every PRD, question, TDR and task has an ID `<PFX>-<kind><nnn>`: kind `P`, `Q`, 
    pushed and CI passes on it (a fresh site, [testing.md](testing.md)); until then it stays In Progress. The task
    records that run, its id and commit, and the `spec-setup` skill's `check` reports any Done task without one. While
    CI on the default branch is red, fixing it comes before any new task.
-8. **`docs/` is frozen during development** (an exception to [docs.md](docs.md)): the specs hold the decisions and the
-   code what is built. At release `docs/` is written from both (the `app-docs` skill), each page naming the PRDs and
-   TDRs it comes from; after release a change updates its spec, the code and `docs/` together.
+8. **`docs/` is the owner's to start** ([docs.md](docs.md)): the specs hold the decisions and the code what is built,
+   before and after release. No task writes `docs/` or waits for it. When the owner wants, `/app-docs <app>` writes it
+   from both, each page naming the PRDs and TDRs it comes from, and `/app-docs <app> update` follows later changes.
 9. **No server addresses, passwords or tokens** in any spec.
 
 ## Versions of the method

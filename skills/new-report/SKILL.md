@@ -1,6 +1,6 @@
 ---
 name: new-report
-description: Recipe for a report in a Frappe app - choose Report Builder, Query Report or Script Report, generate it through Frappe, write the execute() with permissions and filters, chart and summary, then test and document. Use when the user asks for a report, KPI, summary, analytics, dashboard numbers, or an export of records.
+description: Recipe for a report in a Frappe app - choose Report Builder, Query Report or Script Report, generate it through Frappe, write the execute() with permissions and filters, chart and summary, then test. Use when the user asks for a report, KPI, summary, analytics, dashboard numbers, or an export of records.
 argument-hint: "<app> <Report Name>"
 ---
 
@@ -41,5 +41,5 @@ argument-hint: "<app> <Report Name>"
    label in `__()`.
 5. **Roles** in the report JSON (`roles`), matching who may read the DocTypes.
 6. **Test** `execute()` with a few records in `test_<report>.py`; add it to the app's sidebar
-   (the `app-navigation` skill); document it in the feature's docs; invoke the `bench-verify` skill; stop for
+   (the `app-navigation` skill); invoke the `bench-verify` skill; stop for
    review.

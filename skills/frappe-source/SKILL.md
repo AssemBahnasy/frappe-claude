@@ -125,5 +125,5 @@ are GPL-3.0).
 
 ## 5. Record what you found
 
-Say which sources you checked and at which versions. Cite the file and function in the docs
-you write (`frappe/model/sync.py`, `APP_ROOTED_DOCTYPES`), so the next reader can check it too.
+Say which sources you checked and at which versions. Cite the file and function in the
+proposal, the spec or the report (`frappe/model/sync.py`, `APP_ROOTED_DOCTYPES`), so the next reader can check it too.

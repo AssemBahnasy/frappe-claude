@@ -10,7 +10,7 @@ paths:
 - Type hints on public functions and whitelisted endpoints (Frappe validates whitelisted
   argument types).
 - Docstrings and comments are brief: **two sentences at most**, saying *why*, never a paragraph. No
-  comment that restates the code; a longer explanation belongs in the app's `docs/`.
+  comment that restates the code; a longer explanation belongs in the commit message or the app's specs.
 - User-facing text through `_()` (or `_lt()` at import time); `frappe.throw(_("..."))` for
   validation errors, with `title=` when it helps.
 - No `print`; use `frappe.logger("<app>")` or `frappe.log_error` for failures worth keeping.

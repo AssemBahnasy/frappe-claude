@@ -7,8 +7,7 @@ argument-hint: "<app> <feature or problem> [scope, e.g. server only, without UI]
 # Plan a task
 
 The app's specs are in `<bench>/apps/<app>/.claude/`: read its `README.md` first; it names the folders, the order of
-work, the scopes table (each module with its prefix and folder) and any rule that overrides frappe-claude's (such as
-`docs/` frozen during development). A module with a scope of its own keeps its specs in `.claude/<module_folder>/`;
+work, the scopes table (each module with its prefix and folder) and any rule that overrides frappe-claude's. A module with a scope of its own keeps its specs in `.claude/<module_folder>/`;
 the others are in the app's scope, `.claude/`. The task template and the readiness gate are in each scope's
 `tasks/README.md` and `tasks/_template.md`.
 

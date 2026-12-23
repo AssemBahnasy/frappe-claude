@@ -1,6 +1,6 @@
 ---
 name: new-endpoint
-description: Recipe for adding a whitelisted API method to a Frappe app - thin endpoint in <app>/api/, logic in the feature package, server-side permission checks, tests and an api doc. Use when the user asks for an API, endpoint, whitelisted method, or a server call for a form, page or mobile client.
+description: Recipe for adding a whitelisted API method to a Frappe app - thin endpoint in <app>/api/, logic in the feature package, server-side permission checks and tests. Use when the user asks for an API, endpoint, whitelisted method, or a server call for a form, page or mobile client.
 argument-hint: "<app> <concern> <method>"
 ---
 
@@ -42,6 +42,5 @@ Read first: `~/.claude/rules/frappe/api.md`.
    `self.assertEqual(tuple(frappe.allowed_http_methods_for_whitelisted_func[close_trip]), ("POST",))`.
    `tuple()` matters: Frappe stores what `methods=` was given (a list) before 16.63.0, and a tuple
    from then on, so comparing with `["POST"]` fails on 16.63.0.
-5. **Document** in `docs/api/<concern>.md`: method path, HTTP verb, arguments table, return shape,
-   who may call it.
+5. **Docstring**: one or two sentences on what it does and who may call it; type hints on the arguments and the return.
 6. Invoke the `bench-verify` skill for `<app>`, then stop for review.

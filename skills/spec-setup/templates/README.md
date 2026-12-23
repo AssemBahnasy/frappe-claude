@@ -1,6 +1,6 @@
 # Templates for an app's `.claude/`
 
-Method version: **spec-driven 2026-12-13.3**
+Method version: **spec-driven 2026-12-24**
 
 `claude/` is copied into `<bench>/apps/<app>/.claude/` by the `spec-setup` skill, keeping this layout: the app's own
 scope. A module given a scope of its own gets `module/README.md` as its `README.md`, and the four folders of `claude/`

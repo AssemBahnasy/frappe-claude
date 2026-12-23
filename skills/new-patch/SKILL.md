@@ -40,6 +40,6 @@ instead.
    the line (append `# 2`).
 3. **Run**: `cd <bench> && bench --site <site> migrate`; read the output, then check
    the data.
-4. Add a test if the transformation has logic worth guarding; note the patch in the feature's
-   docs if it changes behaviour users see.
+4. Add a test if the transformation has logic worth guarding; say in the report when it
+   changes behaviour users see.
 5. Stop for review.

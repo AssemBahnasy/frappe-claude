@@ -81,12 +81,9 @@ python3 ~/.claude/skills/frappe-desk-icons/scripts/check_sprite.py <bench>/apps/
 
 Hard-refresh the desk and hover the dock button.
 
-## 6. Document
+## 6. Stop for review
 
-If the app has `docs/navigation/` (an app may keep docs at the repo root), add the icon to its icon table and regenerate the sheet:
-
-```bash
-python3 ~/.claude/skills/frappe-desk-icons/scripts/preview.py <sprite> <bench>/apps/<app>/docs/navigation/icons.png
-```
+Report the icons added or changed. The icon sheet in `docs/navigation/` is written by `/app-docs`, which only the
+user starts.
 
 Leave the work uncommitted unless the user says to commit.
