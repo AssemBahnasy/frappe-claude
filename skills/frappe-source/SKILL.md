@@ -1,6 +1,6 @@
 ---
 name: frappe-source
-description: How to find how Frappe does something now before building, creating or customising it - official docs and wiki, the bench's own Frappe source (after checking its version against the latest release), and official apps (ERPNext, HRMS, CRM, Helpdesk, Insights, LMS, Builder) on the bench or on GitHub at the matching branch. Use before using any hook, framework API, DocType option, desk UI or build mechanism you have not checked in this session, or when the user asks "how does Frappe do X", "is there a hook for", "where does Frappe".
+description: How to find how Frappe does something now before building, creating or customising it - official docs and wiki, the bench's own Frappe source (after checking its version against the latest release), and official apps (ERPNext, HRMS, CRM, Helpdesk, Insights, LMS, Builder) on the bench or on GitHub at the matching branch. Also Frappe's own guides for agents, and when to use Studio or Flow. Use before using any hook, framework API, DocType option, desk UI or build mechanism you have not checked in this session, or when the user asks "how does Frappe do X", "is there a hook for", "where does Frappe", or for a Studio app, a Flow agent or an AI tool.
 argument-hint: "<mechanism>"
 ---
 
@@ -14,6 +14,7 @@ This is how.
 | Source | Where |
 |---|---|
 | Framework docs | https://docs.frappe.io/framework |
+| Studio docs | https://docs.frappe.io/studio |
 | ERPNext, HR docs | https://docs.frappe.io/erpnext, https://docs.frappe.io/hr |
 | Frappe wiki (migration guides, release notes) | https://github.com/frappe/frappe/wiki |
 | Docs inside the repo | `apps/frappe/hooks.md`, `apps/frappe/ui/README.md` and `ui/island/decisions/`, a feature's own `README.md` |
@@ -50,6 +51,8 @@ which release adds what you need; never use a feature the bench lacks.
 | Form JS API (`frm.*`) | `frappe/public/js/frappe/form/form.js`, `script_manager.js` |
 | CLI commands, build | `frappe/commands/*.py` (`@click.command`), `frappe/bundler.py`, `esbuild/` |
 | Tests base classes | `frappe/tests/classes/` |
+| Studio (16.60+) | `frappe/studio/`, `studio/` |
+| Flow (16.60+) | `frappe/flow/` (`lib/agent.py`, `lib/tool.py`, `lib/trigger.py`), `flow/README.md` |
 | Boilerplate for new files | `frappe/core/doctype/doctype/boilerplate/`, `frappe/utils/boilerplate.py` |
 
 ```bash
@@ -57,6 +60,48 @@ cd <bench>/apps/frappe
 grep -rn "<name>" frappe --include=*.py | grep -v /tests/ | head
 grep -rn "<name>" frappe/public/js | head
 ```
+
+### Frappe's own guides for agents
+
+Frappe ships guides written for coding agents. Read the bench's copy, which matches the code that runs; never copy
+one into an app or into these rules. Find new ones after an update:
+`git ls-files | grep -E '(CLAUDE|AGENTS|SKILL|PHILOSOPHY)\.md$'`.
+
+| Before | Read, in `apps/frappe/` |
+|---|---|
+| Building or editing a Studio app or page (16.60+) | `skills/studio-app-building/SKILL.md`, then the files it names |
+| Building Vue from `@framework/ui` or frappe-ui | `ui/PHILOSOPHY.md` (component design), `ui/CLAUDE.md` (which package is which) |
+| Island design questions (16.60+) | `ui/island/decisions/` |
+
+`ui/CLAUDE.md` and `studio/AGENTS.md` are for people changing Frappe itself: take their facts about the code. Their
+working instructions (when to use subagents, which stories to update) don't apply to an app.
+
+### Studio and Flow: when to use them
+
+Both are part of Frappe from 16.60 and optional: propose one only when the need below fits, and agree it first.
+
+**Studio** (beta: Studio App has `beta` set) builds Vue apps and portals visually, at their own route outside the desk.
+
+- Use it for a portal or small app made of pages over DocTypes. Desk screens stay forms, reports, workspaces, or the
+  `frappe-vue` skill; a large frontend with its own build stays a separate SPA.
+- To ship one with an app, make it **standard** (`is_standard`, `frappe_app`; developer mode): its files are in
+  `<app>/studio/<studio_app>/`, in git. A custom one lives only on the site.
+- The `studio_app_boot` hook gives a published app its starting data (`hooks.md`, Studio).
+
+**Flow** runs AI agents that act on the site with the permissions of the session's user.
+
+- Use it when users should ask in plain language, or an agent should do work that needs judgement. A fixed rule stays
+  code, a Workflow or a scheduled job.
+- An app ships agents, tools and triggers through the `flow_agents`, `flow_tools` and `flow_triggers` hooks
+  (`flow/README.md`, `frappe/flow/lib/`).
+- A `@tool` is an endpoint: thin, typed arguments, a docstring the model reads, permissions checked
+  (`frappe.get_list`, `check_permission`), logic in the feature. One that writes, sends or deletes sets
+  `requires_confirmation=True`, which is off by default; a slow one sets `background=True` (`lib/tool.py: tool`).
+- The site owner chooses the model and gives its key (Flow Provider, Flow Model); never ship a key. Records an agent
+  reads may be sent to that provider, so agree which DocTypes it may reach.
+- `skills/<name>/SKILL.md` at an app's root is given to Flow's assistant and, from 16.64.0, published to connected AI
+  tools (`frappe/mcp/skills.py`). It is for the app's users: developer notes stay in `.claude/`, no secrets in either.
+- Tests patch the model call: no network and no key ([testing.md](../../rules/testing.md)).
 
 ## 4. Official apps: how the Frappe team uses it
 

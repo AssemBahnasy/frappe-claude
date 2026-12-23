@@ -21,7 +21,7 @@ on Frappe 16.60.1, re-checked on 16.65.0; islands are absent on 16.56.0 and olde
 | Rich content inside a Frappe dialog | **Classic dialog** → [references/styling-and-dialogs.md](references/styling-and-dialogs.md) |
 | A chart anywhere in desk | `frappe.ui.chart(el, config)` ([references/islands.md](references/islands.md)) |
 | Plain list/report/form behaviour | No Vue: use DocType, Report, form scripts |
-| Customer-facing portal or mobile app | Not this skill: separate SPA |
+| Customer-facing portal or mobile app | Not this skill: Studio (16.60+, beta; the `frappe-source` skill) or a separate SPA |
 
 The rules and architecture below are for the classic family. Islands follow
 [references/islands.md](references/islands.md) and build with

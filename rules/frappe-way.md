@@ -10,7 +10,7 @@ build step), find how Frappe does it today. Never from memory. In this order (ho
 invoke the `frappe-source` skill):
 
 1. **Frappe's official docs and wiki** (docs.frappe.io, github.com/frappe/frappe/wiki, and the
-   docs inside the repo such as `hooks.md`, `ui/README.md`): what the feature is and how it is
+   docs inside the repo such as `hooks.md`, `ui/README.md` and its guides for agents): what the feature is and how it is
    meant to be used.
 2. **The Frappe app on the bench**, the code that will run. Check its version first (branch,
    `__version__`) and compare it with the latest official release: the bench can be behind the
@@ -45,6 +45,8 @@ licences (ERPNext and HRMS are GPL-3.0).
 | Status colours | `get_indicator` / list view settings, from the DocType's states |
 | Dialogs, toasts, charts | `frappe.ui.Dialog`, `frappe.ui.toast`, `frappe.ui.chart` (16.60+; `make_chart` before) |
 | Vue in desk | The `frappe-vue` skill: classic hosts; on 16.60+ islands (Page type Frappe UI, Vue Component field) |
+| A portal or small app outside the desk | Studio (16.60+, beta): the `frappe-source` skill, "Studio and Flow" |
+| AI agents and tools | Flow (16.60+): the same section |
 | Querying | `frappe.qb` or `frappe.get_list`/`get_all`; raw SQL only with a reason |
 | Permissions | Role permissions in the DocType, `has_permission` / `permission_query_conditions` hooks |
 

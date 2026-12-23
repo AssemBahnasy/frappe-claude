@@ -139,7 +139,7 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 
 | Command | What it does |
 |---|---|
-| `/frappe-source <mechanism>` | How Frappe does it now: official docs, the bench's Frappe (version checked), then official apps |
+| `/frappe-source <mechanism>` | How Frappe does it now: official docs, the bench's Frappe (version checked) and its guides for agents, then official apps. Also when to use Studio or Flow |
 | `/app-docs <app> [mode]` | The app's `docs/`: short files, one concern each, checked against the code. Modes below |
 | `/translations <app>` | Regenerates `main.pot`, syncs `locale/<lang>.po`, translates with the project's terms, compiles |
 
