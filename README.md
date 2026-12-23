@@ -5,7 +5,7 @@
 
 ```
  ┌───────────────┬───────────────┬───────────────┬───────────────┐
- │  15 rules     │  19 skills    │  1 agent      │  1 hook       │
+ │  15 rules     │  20 skills    │  1 agent      │  1 hook       │
  │  how to work  │  /recipes     │  reviewer     │  guardrail    │
  └───────────────┴───────────────┴───────────────┴───────────────┘
 ```
@@ -63,6 +63,7 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 | translate new strings | `/translations <app>` |
 | write the docs | `/app-docs <app>` |
 | know how Frappe does X | `/frappe-source <X>` |
+| bring these rules up to a new Frappe release | `/frappe-release-check` |
 | commit | `/commit` *(only you can start this one)* |
 
 ---
@@ -140,6 +141,7 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 | Command | What it does |
 |---|---|
 | `/frappe-source <mechanism>` | How Frappe does it now: official docs, the bench's Frappe (version checked) and its guides for agents, then official apps. Also when to use Studio or Flow |
+| `/frappe-release-check [version]` | What Frappe released since these rules were last checked, confirmed in its source, then proposed as edits. Changes nothing before you approve |
 | `/app-docs <app> [mode]` | The app's `docs/`: short files, one concern each, checked against the code. Modes below |
 | `/translations <app>` | Regenerates `main.pot`, syncs `locale/<lang>.po`, translates with the project's terms, compiles |
 

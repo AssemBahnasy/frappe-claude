@@ -76,7 +76,7 @@ exception: only the user starts it, with `/commit`.
 Skills: `bench-verify`, `new-doctype`, `new-endpoint`, `new-report`, `new-patch`, `seed-data`,
 `translations`, `app-navigation`, `frappe-vue`, `frappe-multiselect-checkbox-editor`,
 `frappe-desk-icons`, `app-docs`, `frappe-source`, `bench-apps` (get, update or pin an app on a
-bench), `commit` (user only).
+bench), `frappe-release-check` (these rules against Frappe's new releases), `commit` (user only).
 For an app built spec first (its `.claude/README.md` lists `prds/`, `tdrs/`, `tasks/`): `spec-setup` (start, adopt,
 add a module's scope, restructure into module scopes, or check), then `plan-task`, `groom-task`, `implement-task`.
 Agent: `frappe-reviewer`, to review uncommitted changes before asking the user for review.
@@ -95,5 +95,5 @@ these checks:
 - What a project may choose for itself (languages, roles, apps it links to) is left to the project, not fixed here.
 
 A convention true for any Frappe app goes here. One true only for a project goes in that
-project's own folder. A new recipe is a new `skills/<name>/SKILL.md` plus a name above, then run
+project's own folder. Bring the rules up to a new Frappe release with the `frappe-release-check` skill. A new recipe is a new `skills/<name>/SKILL.md` plus a name above, then run
 `~/frappe-claude/install.sh`.
