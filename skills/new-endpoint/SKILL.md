@@ -30,7 +30,10 @@ Read first: `~/.claude/rules/frappe/api.md`.
      `frappe.call` and `frappe.xcall` send POST.
    - Access checked here: `doc.check_permission(...)`, `frappe.has_permission(...,
      throw=True)`, or reads through `frappe.get_list`.
-   - Guest access only when the user asks, with `@rate_limit(...)`.
+   - Guest access only when the user asks, with `@rate_limit(...)`; `rate_limit=None` in `whitelist` (16.66.0) only
+     marks a method as deliberately not limited.
+   - A link query, tree or mapper method must accept the verb desk sends, checked from 16.68.0: see the table in
+     `api.md`.
 3. **Call it** from JS with `frappe.call({method: "<app>.api.<concern>.<method>", args})` or
    `frm.call` for a controller method.
 4. **Test** the logic and the permission check (a user without the role gets

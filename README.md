@@ -10,7 +10,8 @@
  └───────────────┴───────────────┴───────────────┴───────────────┘
 ```
 
-Nothing here belongs to one project. A project keeps its own facts in its own repo
+Nothing here belongs to one project, app or suite, and every change keeps it so
+([rules/index.md](rules/index.md), "Keeping this current"). A project keeps its own facts in its own repo
 ([rules/index.md](rules/index.md), "What a project states for itself").
 
 ---
@@ -38,7 +39,7 @@ git clone git@github.com:AssemBahnasy/frappe-claude.git ~/frappe-claude
 
 | You see | It means |
 |---|---|
-| `<app>` | required: fill it in (`naqel`) |
+| `<app>` | required: fill it in (`my_app`) |
 | `[audit]` | optional |
 | `[new \| adopt \| check]` | pick one mode, or none for the default |
 | `PFX-S012` | a spec ID: scope prefix, kind (`P` PRD, `Q` question, `T` TDR, `S` task), number |

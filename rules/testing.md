@@ -22,6 +22,10 @@
   bench --site <site> run-tests --app <app> --module <app>.tests.test_<x>
   ```
 
+- From 16.66.0 `run-tests --app <app> --workers <N|auto>` runs test modules in parallel, each worker on a temporary
+  copy of the site (`testing/parallel.py`). It needs the database's root login (MariaDB, PostgreSQL), and refuses
+  `--debug`, `--profile` and `--force`; `--case` or a single module runs serially. Start with a small `N`: every
+  worker is another site and Redis on the machine. A test that fails only this way relies on another having run first.
 - Lint the changed files: `ruff check <files> && ruff format <files>`; `pre-commit run --files
   <files>` inside the app repo runs the same checks as CI.
 - Every app's `.pre-commit-config.yaml` pins its hooks' Node: `default_language_version: {node: lts}`, added

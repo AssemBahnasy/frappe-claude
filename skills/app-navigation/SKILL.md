@@ -52,8 +52,12 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
   as shortcuts and has one card per sidebar section.
 - Use the tile's `has_permission` to hide it from Website Users, so they are never sent to the
   desk.
-- The old `workspace_sidebar/` and `desktop_icon/` records are not used in v16 for this; use Dock
-  and Sidebar.
+- An app that extends another, rather than standing alone, sets `mount_on` to the host app's name in its own Dock
+  record: its buttons join the host's dock, and it gets no apps-screen tile of its own. Only the standard record an
+  app ships may set it (`dock.py`; `apps/frappe/hooks.md`, "The dock an app ships").
+- The old `workspace_sidebar/` files are no longer read, and `desktop_icon/` only on a site using the icon grid; use
+  Dock and Sidebar. Convert old sidebars with `bench --site <site> convert-sidebar-fixtures --app <app>`
+  (`--dry-run` first): it never overwrites a file (`apps/frappe/hooks.md`, "Navigation an app ships").
 
 ## How to change them
 
@@ -72,5 +76,5 @@ Mockup the structure first (which dock buttons, which sidebar lists what) and ge
 
 ## Consistency across a suite
 
-Each app gets its own apps-screen tile and dock. Keep labels parallel across apps
+Each app gets its own apps-screen tile and dock, unless it is mounted on a host app (`mount_on`). Keep labels parallel across apps
 (Home, Setup, Reports) and take icons from one shared look.

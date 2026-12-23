@@ -39,6 +39,7 @@ cd <bench>
 bench --site <site> run-tests --app <app>                       # all
 bench --site <site> run-tests --app <app> --doctype "<DocType>"  # one DocType
 bench --site <site> run-tests --app <app> --module <dotted.module>
+bench --site <site> run-tests --app <app> --workers 2           # 16.66.0+: modules in parallel, see testing.md
 ```
 
 If it refuses with "Testing is disabled", ask before running

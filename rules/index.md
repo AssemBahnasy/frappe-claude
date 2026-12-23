@@ -83,6 +83,17 @@ Agent: `frappe-reviewer`, to review uncommitted changes before asking the user f
 
 ## Keeping this current
 
+**This repo serves any app built on Frappe, never one app or suite.** Every addition, update or enhancement passes
+these checks:
+
+- It would help a developer who has never seen the project it came up in. If not, it goes in that project's own
+  `CLAUDE.md` or `.claude/`.
+- It names no real project, app, suite, site, server, client or person. Examples use placeholders (`<app>`,
+  `<site>`) or neutral names (`my_app`, `Service Visit`). Frappe's official apps may be named, as sources of patterns.
+- Its reason is Frappe's behaviour or a general practice, never "because app X needs it". A problem met in one app
+  is written as the general case, with the Frappe version and function it was checked in.
+- What a project may choose for itself (languages, roles, apps it links to) is left to the project, not fixed here.
+
 A convention true for any Frappe app goes here. One true only for a project goes in that
 project's own folder. A new recipe is a new `skills/<name>/SKILL.md` plus a name above, then run
 `~/frappe-claude/install.sh`.
